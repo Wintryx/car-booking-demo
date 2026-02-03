@@ -51,6 +51,7 @@ Ziel dieses Dokuments: kompakte, dauerhafte Arbeitsnotizen, damit die Assistenz 
 
 ## Architektur-Notizen
 - DDD/SOLID Struktur: `docs/app-structure.md`.
+- Tailwind Hinweise: `docs/tailwind-usage.md`.
 
 ## Datenmodell (Kurzuebersicht)
 Quelle: `api-data/response.json` (Top-Level: `success`, `data`).
@@ -83,6 +84,8 @@ Wichtige Felder pro Fahrzeug (Auszug):
 - Styles: CSS beibehalten (keine SCSS-Abweichung).
 - Styles: keine Inline-Styles; Styles in separaten `*.css` Dateien.
 - Code-Qualitaet: professionell, clean, wartbar; keine Abstriche bei Zielvorgaben.
+- Struktur: Barrel Files (`index.ts`) fuer klare, konsistente Exporte verwenden.
+- CSS Layering (Tailwind `@layer`) optional, nur bei Bedarf fuer globale Styles.
 
 ## Fristen
 - Abgabetermin laut User: naechsten Donnerstag, 12. Februar 2026.

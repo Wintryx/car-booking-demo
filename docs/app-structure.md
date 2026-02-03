@@ -83,3 +83,4 @@ infrastructure implements repository (api/data adapter)
 - SSR: guard browser-only APIs (window/document). Hydration only if agreed.
 - Assets live in repo root; copy into `arne-winter-testflight/public/` (chosen) instead of extending `angular.json` outside app root.
 - Asset folders are static files only; they are not part of the DDD code structure.
+- Use barrel files (`index.ts`) for consistent exports.
