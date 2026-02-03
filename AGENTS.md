@@ -84,7 +84,7 @@ Wichtige Felder pro Fahrzeug (Auszug):
 - Styles: CSS beibehalten (keine SCSS-Abweichung).
 - Styles: keine Inline-Styles; Styles in separaten `*.css` Dateien.
 - Code-Qualitaet: professionell, clean, wartbar; keine Abstriche bei Zielvorgaben.
-- Struktur: Barrel Files (`index.ts`) fuer klare, konsistente Exporte verwenden.
+- Struktur: Barrel Files (`index.ts`) nur an Schicht-Grenzen (presentation, shared, core) verwenden; keine leeren Barrel Files.
 - CSS Layering (Tailwind `@layer`) optional, nur bei Bedarf fuer globale Styles.
 
 ## Fristen
