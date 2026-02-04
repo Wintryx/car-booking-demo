@@ -29,7 +29,6 @@ arne-winter-testflight/
         layout/
         routes/
       application/
-        use-cases/
         services/
         ports/
         dto/
@@ -57,14 +56,14 @@ arne-winter-testflight/
 
 ## Layer Responsibilities
 - presentation: UI, routing, view models, user interaction.
-- application: use-cases, orchestration, app-level services; depends on domain abstractions.
+- application: orchestration, app-level services; depends on domain abstractions.
 - domain: business rules, entities/value objects, repository interfaces.
 - infrastructure: concrete implementations (API access, data mapping, storage).
 - shared: reusable UI and utilities with no domain coupling.
 - core: app-wide configuration, guards, interceptors.
 
 ## Example Flow (Checkout)
-presentation -> use-case (application) -> repository interface (domain)
+presentation -> application service -> repository interface (domain)
 infrastructure implements repository (api/data adapter)
 
 ## Testing (Vitest)

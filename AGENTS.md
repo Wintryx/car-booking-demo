@@ -79,7 +79,9 @@ Wichtige Felder pro Fahrzeug (Auszug):
 - Architektur: DDD-orientierte Struktur, SOLID-konforme Schichten, klare Abhaengigkeiten. (User-Anforderung)
 - Tests: Vitest als Test-Runner (statt default). (User-Anforderung)
 - Typisierung: Angular strict types aktiv. (User-Anforderung)
+- State: RxJS fuer Datastroeme, Signals fuer UI-State/Derived Data. (User-Anforderung)
 - Code-Qualitaet: Linter + Prettier verwenden. (User-Anforderung)
+- Dokumentation: JSDoc fuer oeffentliche Functions/Interfaces/Types (englisch) pflegen. (User-Anforderung)
 - Komponenten: keine Inline-Templates; immer getrennte Dateien fuer `*.html`, `*.ts`, `*.spec.ts`.
 - Styles: CSS beibehalten (keine SCSS-Abweichung).
 - Styles: keine Inline-Styles; Styles in separaten `*.css` Dateien.

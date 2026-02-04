@@ -1,0 +1,112 @@
+/**
+ * Generic API response envelope returned by the mock backend.
+ *
+ * @typeParam T Payload type for the response.
+ */
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+}
+
+/**
+ * Raw vehicle payload as delivered by the mock backend.
+ *
+ * Field names follow the JSON structure (including snake_case where used).
+ */
+export interface ApiVehicle {
+  id: number;
+  modelText: string;
+  modelCode?: string | null;
+  description?: string | null;
+  specialDescription?: string | null;
+  priceBuy?: number | null;
+  priceLease?: number | null;
+  compare_categories?: ApiCompareCategory[];
+  compare_equipments?: ApiCompareEquipment[];
+  badges?: ApiBadge[];
+  images?: ApiMedia[];
+  imagesMain?: ApiMedia[];
+  additional_fees?: ApiAdditionalFee[];
+  onlineSalesUrl?: string | null;
+}
+
+/**
+ * Compare category as delivered by the backend.
+ */
+export interface ApiCompareCategory {
+  id: number;
+  categoryId: string;
+  label: string;
+  compareKeys: ApiCompareKey[];
+}
+
+/**
+ * Compare key entry used to connect categories to equipment values.
+ */
+export interface ApiCompareKey {
+  id: number;
+  key: string;
+}
+
+/**
+ * Compare equipment entry used to render the comparison matrix.
+ */
+export interface ApiCompareEquipment {
+  id: number;
+  label: string;
+  value: string | null;
+  isBinary: boolean;
+  key: string;
+  isBinaryValue: boolean | null;
+}
+
+/**
+ * Badge entry attached to a vehicle in the API response.
+ */
+export interface ApiBadge {
+  id: number;
+  value: string;
+  category: string;
+  icon?: ApiMedia | null;
+}
+
+/**
+ * Media payload for images and icons returned by the API.
+ */
+export interface ApiMedia {
+  id: number;
+  name: string;
+  alternativeText?: string | null;
+  url?: string | null;
+  formats?: ApiMediaFormats | null;
+}
+
+/**
+ * Responsive media formats, when provided by the API.
+ */
+export interface ApiMediaFormats {
+  thumbnail?: ApiMediaFormat;
+  small?: ApiMediaFormat;
+  medium?: ApiMediaFormat;
+  large?: ApiMediaFormat;
+}
+
+/**
+ * Single responsive format entry with dimensions and URL.
+ */
+export interface ApiMediaFormat {
+  url: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * Additional fee line item returned by the API.
+ */
+export interface ApiAdditionalFee {
+  id: number;
+  text: string;
+  priceLabel: string;
+  type: string;
+  price: number;
+}

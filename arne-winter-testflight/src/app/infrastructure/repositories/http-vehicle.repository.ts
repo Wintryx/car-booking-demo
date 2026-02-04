@@ -1,0 +1,89 @@
+import { isPlatformServer } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { inject, Injectable, makeStateKey, PLATFORM_ID, TransferState } from "@angular/core";
+import type { Observable } from "rxjs";
+import { map, of, shareReplay, tap } from "rxjs";
+
+import type { Vehicle } from "../../domain/entities/vehicle";
+import type { VehicleRepository } from "../../domain/repositories/vehicle.repository";
+import type { ApiResponse, ApiVehicle } from "../api/vehicle-api.models";
+import { mapVehicle } from "../mappers/vehicle.mapper";
+
+/**
+ * Http-based repository that fetches vehicles via the mock API.
+ *
+ * Uses TransferState on the server to avoid duplicate client requests
+ * and keeps an in-memory cache for repeated lookups.
+ */
+@Injectable({ providedIn: "root" })
+export class HttpVehicleRepository implements VehicleRepository {
+  private readonly http = inject(HttpClient);
+  private readonly transferState = inject(TransferState);
+  private readonly platformId = inject(PLATFORM_ID);
+
+  private readonly allKey = makeStateKey<Vehicle[]>("vehicles.all");
+  private allVehicles$?: Observable<Vehicle[]>;
+  private readonly vehicleByIdCache = new Map<number, Observable<Vehicle | null>>();
+
+  /**
+   * Retrieve all vehicles, using TransferState and in-memory caching.
+   *
+   * @returns Observable stream of normalized vehicles.
+   */
+  getAll(): Observable<Vehicle[]> {
+    if (this.transferState.hasKey(this.allKey)) {
+      const cached = this.transferState.get<Vehicle[]>(this.allKey, []);
+      this.transferState.remove(this.allKey);
+      return of(cached);
+    }
+
+    if (!this.allVehicles$) {
+      this.allVehicles$ = this.http.get<ApiResponse<ApiVehicle[]>>("/api/vehicles").pipe(
+        map((response): Vehicle[] => response.data.map(mapVehicle)),
+        tap((vehicles): void => {
+          if (isPlatformServer(this.platformId)) {
+            this.transferState.set(this.allKey, vehicles);
+          }
+        }),
+        shareReplay(1),
+      );
+    }
+
+    return this.allVehicles$;
+  }
+
+  /**
+   * Retrieve a single vehicle by id, with TransferState support.
+   *
+   * @param id Vehicle identifier.
+   * @returns Observable stream of the vehicle or null when not found.
+   */
+  getById(id: number): Observable<Vehicle | null> {
+    const cached = this.vehicleByIdCache.get(id);
+    if (cached) {
+      return cached;
+    }
+
+    const key = makeStateKey<Vehicle>(`vehicles.${id}`);
+    if (this.transferState.hasKey(key)) {
+      const value = this.transferState.get<Vehicle | null>(key, null);
+      this.transferState.remove(key);
+      const cachedValue$ = of(value);
+      this.vehicleByIdCache.set(id, cachedValue$);
+      return cachedValue$;
+    }
+
+    const request$ = this.http.get<ApiResponse<ApiVehicle>>(`/api/vehicles/${id}`).pipe(
+      map((response): Vehicle => mapVehicle(response.data)),
+      tap((vehicle): void => {
+        if (isPlatformServer(this.platformId)) {
+          this.transferState.set(key, vehicle);
+        }
+      }),
+      shareReplay(1),
+    );
+
+    this.vehicleByIdCache.set(id, request$);
+    return request$;
+  }
+}

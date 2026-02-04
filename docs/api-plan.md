@@ -32,10 +32,10 @@ Optional: allow `GET /api/vehicles?id=2` as a query-based alias (not required).
 ## Mock Strategy (HttpInterceptor)
 - Intercept `/api/*` requests.
 - Load the JSON once (cache it in memory).
-- Return a simulated HTTP response with a small artificial delay (e.g., 200–400 ms).
+- Return a simulated HTTP response with a small artificial delay (fixed 300 ms).
 - Provide realistic error paths:
   - 404 for unknown vehicle id
-  - 500 for forced error testing (optional flag)
+- 500 for forced error testing via query flag (e.g., `?forceError=1`)
 
 ## SSR + TransferState
 - SSR is required by the readme.
