@@ -76,6 +76,7 @@ Wichtige Felder pro Fahrzeug (Auszug):
 - SSR: keine browser-only APIs ohne Guards; Hydration nur nach Absprache.
 - Datenzugriff: JSON lokal als Mock-API einlesen (HttpClient + `assets/` oder direkt import), konsistent im Service.
 - Styling: Tailwind nutzen; CSS nur fuer globale/komplexe Styles.
+- CSS: wiederkehrende Werte (Farben/Spacing) via CSS-Variablen; Layouts responsiv anlegen.
 - Architektur: DDD-orientierte Struktur, SOLID-konforme Schichten, klare Abhaengigkeiten. (User-Anforderung)
 - Tests: Vitest als Test-Runner (statt default). (User-Anforderung)
 - Typisierung: Angular strict types aktiv. (User-Anforderung)
