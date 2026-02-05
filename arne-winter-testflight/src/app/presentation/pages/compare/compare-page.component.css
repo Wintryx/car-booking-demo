@@ -188,6 +188,7 @@
   cursor: pointer;
   text-transform: none;
   width: fit-content;
+  align-self: center;
   min-width: 96px;
   min-height: 28px;
 }

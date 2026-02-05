@@ -44,7 +44,7 @@
                   @for (cell of row.cells; track $index) {
                     <td class="compare-table__cell">
                       @if (cell.isOk) {
-                        <span class="compare__ok">OK</span>
+                        <span class="compare__ok" role="img" aria-label="OK">&#10003;</span>
                       } @else if (cell.text) {
                         {{ cell.text }}
                       } @else {
