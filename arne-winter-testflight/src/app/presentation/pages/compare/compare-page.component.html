@@ -10,7 +10,7 @@
       } @else {
         <table class="compare-table" aria-label="Fahrzeugvergleichstabelle">
           <thead>
-            <tr class="compare-table__header">
+            <tr class="compare-table__header compare-table__header--content">
               <th scope="col" class="compare-table__label compare-table__label--header"></th>
               @for (card of headerCards(); track card.id) {
                 <th scope="col" class="compare-table__col">
@@ -22,10 +22,17 @@
                     </div>
                     <h2 class="compare-card__title">{{ card.title }}</h2>
                     <p class="compare-card__text">{{ card.description }}</p>
-                    <button class="compare-card__cta" type="button" (click)="onSelectVehicle(card.id)">
-                      Zum Fahrzeug
-                    </button>
                   </article>
+                </th>
+              }
+            </tr>
+            <tr class="compare-table__header compare-table__header--cta">
+              <th scope="col" class="compare-table__label compare-table__label--header"></th>
+              @for (card of headerCards(); track card.id) {
+                <th scope="col" class="compare-table__col compare-table__col--cta">
+                  <button class="compare-card__cta" type="button" (click)="onSelectVehicle(card.id)">
+                    Zum Fahrzeug
+                  </button>
                 </th>
               }
             </tr>
