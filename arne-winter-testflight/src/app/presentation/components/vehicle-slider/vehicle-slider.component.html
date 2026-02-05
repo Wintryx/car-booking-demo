@@ -1,13 +1,15 @@
 ﻿<div class="vehicle-slider">
   <div class="vehicle-slider__frame">
-    <button
-      class="vehicle-slider__arrow vehicle-slider__arrow--left"
-      type="button"
-      aria-label="Vorherige Fahrzeuge"
-      (click)="scrollLeft()"
-    >
-      &#8249;
-    </button>
+    @if (showArrows()) {
+      <button
+        class="vehicle-slider__arrow vehicle-slider__arrow--left"
+        type="button"
+        aria-label="Vorherige Fahrzeuge"
+        (click)="scrollLeft()"
+      >
+        &#8249;
+      </button>
+    }
 
     <div
       #cardTrack
@@ -38,19 +40,23 @@
       }
     </div>
 
-    <button
-      class="vehicle-slider__arrow vehicle-slider__arrow--right"
-      type="button"
-      aria-label="N&auml;chste Fahrzeuge"
-      (click)="scrollRight()"
-    >
-      &#8250;
-    </button>
-  </div>
-
-  <div class="vehicle-slider__pagination">
-    @for (card of cards(); track card.id; let i = $index) {
-      <span class="vehicle-slider__dot" [class.vehicle-slider__dot--active]="i === activeIndex()"></span>
+    @if (showArrows()) {
+      <button
+        class="vehicle-slider__arrow vehicle-slider__arrow--right"
+        type="button"
+        aria-label="N&auml;chste Fahrzeuge"
+        (click)="scrollRight()"
+      >
+        &#8250;
+      </button>
     }
   </div>
+
+  @if (showArrows()) {
+    <div class="vehicle-slider__pagination">
+      @for (card of cards(); track card.id; let i = $index) {
+        <span class="vehicle-slider__dot" [class.vehicle-slider__dot--active]="i === activeIndex()"></span>
+      }
+    </div>
+  }
 </div>

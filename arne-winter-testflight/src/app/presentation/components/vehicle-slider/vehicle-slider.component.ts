@@ -1,8 +1,11 @@
 import {isPlatformBrowser} from "@angular/common";
 import type {ElementRef} from "@angular/core";
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  effect,
+  HostListener,
   inject,
   input,
   output,
@@ -19,7 +22,7 @@ import type {VehicleCard} from '../../models';
   styleUrl: "./vehicle-slider.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VehicleSliderComponent {
+export class VehicleSliderComponent implements AfterViewInit {
   /**
    * Collection of cards rendered in the slider.
    */
@@ -29,6 +32,11 @@ export class VehicleSliderComponent {
    * Emits the selected vehicle id when a card CTA is clicked.
    */
   readonly selectVehicle = output<number>();
+
+  /**
+   * Whether the slider has enough overflow to justify navigation arrows.
+   */
+  readonly showArrows = signal(false);
   /**
    * Current active card index for pagination dots.
    */
@@ -36,6 +44,31 @@ export class VehicleSliderComponent {
   @ViewChild("cardTrack")
   private readonly cardTrack?: ElementRef<HTMLDivElement>;
   private readonly platformId = inject(PLATFORM_ID);
+
+  /**
+   * Register a reactive effect to recompute slider overflow when cards change.
+   */
+  constructor() {
+    effect(() => {
+      this.cards();
+      this.updateScrollability();
+    });
+  }
+
+  /**
+   * Ensure the arrow visibility is computed after the view initializes.
+   */
+  ngAfterViewInit(): void {
+    this.updateScrollability();
+  }
+
+  /**
+   * Keep arrow visibility in sync with viewport changes.
+   */
+  @HostListener("window:resize")
+  onWindowResize(): void {
+    this.updateScrollability();
+  }
 
   /**
    * Scroll the carousel to the previous set of cards.
@@ -101,19 +134,57 @@ export class VehicleSliderComponent {
   }
 
   /**
+   * Update arrow visibility based on total card width vs. available viewport width.
+   */
+  private updateScrollability(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const track = this.cardTrack?.nativeElement;
+    if (!track) {
+      return;
+    }
+
+    const {cardWidth, gap} = this.getCardMetrics(track);
+    if (cardWidth <= 0) {
+      this.showArrows.set(false);
+      return;
+    }
+
+    const totalWidth = cardWidth * this.cards().length + gap * Math.max(0, this.cards().length - 1);
+    this.showArrows.set(totalWidth > track.clientWidth + 1);
+  }
+
+  /**
    * Calculate the scroll step based on the first card width and gap.
    *
    * @param track Carousel track element.
    * @returns Pixel value used for scroll-by operations.
    */
   private getScrollStep(track: HTMLDivElement): number {
+    const {cardWidth, gap} = this.getCardMetrics(track);
+    if (cardWidth <= 0) {
+      return track.clientWidth * 0.9;
+    }
+
+    return cardWidth + gap;
+  }
+
+  /**
+   * Read the first card width and current column gap for sizing calculations.
+   *
+   * @param track Carousel track element.
+   * @returns Card width and gap size in pixels.
+   */
+  private getCardMetrics(track: HTMLDivElement): {cardWidth: number; gap: number} {
     const card = track.querySelector<HTMLElement>(".vehicle-card");
     if (!card) {
-      return track.clientWidth * 0.9;
+      return {cardWidth: 0, gap: 0};
     }
 
     const styles = getComputedStyle(track);
     const gap = parseFloat(styles.columnGap || styles.gap || "0");
-    return card.getBoundingClientRect().width + gap;
+    return {cardWidth: card.getBoundingClientRect().width, gap};
   }
 }
