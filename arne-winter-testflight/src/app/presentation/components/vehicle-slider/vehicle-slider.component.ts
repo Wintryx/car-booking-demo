@@ -1,4 +1,4 @@
-import {isPlatformBrowser} from "@angular/common";
+import {isPlatformBrowser, NgOptimizedImage} from "@angular/common";
 import type {ElementRef} from "@angular/core";
 import {
   AfterViewInit,
@@ -13,7 +13,7 @@ import {
   signal,
   ViewChild,
 } from "@angular/core";
-import type {VehicleCard} from '../../models';
+import type {VehicleCard} from "../../models";
 
 @Component({
   selector: "app-vehicle-slider",
@@ -21,6 +21,9 @@ import type {VehicleCard} from '../../models';
   templateUrl: "./vehicle-slider.component.html",
   styleUrl: "./vehicle-slider.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    NgOptimizedImage
+  ]
 })
 export class VehicleSliderComponent implements AfterViewInit {
   /**
@@ -177,7 +180,7 @@ export class VehicleSliderComponent implements AfterViewInit {
    * @param track Carousel track element.
    * @returns Card width and gap size in pixels.
    */
-  private getCardMetrics(track: HTMLDivElement): {cardWidth: number; gap: number} {
+  private getCardMetrics(track: HTMLDivElement): { cardWidth: number; gap: number } {
     const card = track.querySelector<HTMLElement>(".vehicle-card");
     if (!card) {
       return {cardWidth: 0, gap: 0};

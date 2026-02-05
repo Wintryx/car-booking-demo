@@ -19,13 +19,15 @@
       @for (card of cards(); track card.id) {
         <article class="vehicle-card snap-center">
           <div class="vehicle-card__image">
-            <img class="vehicle-card__image-main" [src]="card.imageUrl" [alt]="card.imageAlt" />
+            @if (card.imageUrl) {
+              <img class="vehicle-card__image-main" [src]="card.imageUrl" [alt]="card.imageAlt"/>
+            }
             @if (card.hasThreeSixty) {
               <img
                 class="vehicle-card__badge"
-                src="/uploads/360degrees.svg"
+                ngSrc="/uploads/360degrees.svg"
                 alt="360 Grad"
-              />
+                height="128" width="128"/>
             }
           </div>
           <div class="vehicle-card__body">

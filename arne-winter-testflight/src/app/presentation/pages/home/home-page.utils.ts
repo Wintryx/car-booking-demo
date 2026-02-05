@@ -4,10 +4,6 @@ import type {Vehicle} from '../../../domain/entities/vehicle';
 import type {VehicleCard} from '../../models';
 
 /**
- * Fallback image URL used when the API does not provide imagery.
- */
-const FALLBACK_IMAGE_URL = '/api-images/img_01.avif';
-/**
  * Default error message shown when no API message is available.
  */
 const DEFAULT_ERROR_MESSAGE = 'Fahrzeuge konnten nicht geladen werden. Bitte versuche es erneut.';
@@ -127,7 +123,7 @@ export const mapVehicleToCard = (vehicle: Vehicle): VehicleCard => {
     id: vehicle.id,
     title: vehicle.modelText,
     description: getVehicleDescription(vehicle),
-    imageUrl: image?.url ?? FALLBACK_IMAGE_URL,
+    imageUrl: image?.url ?? '',
     imageAlt: image?.alternativeText ?? vehicle.modelText,
     priceLabel: getVehiclePriceLabel(vehicle),
     hasThreeSixty: vehicle.hasThreeSixty,
