@@ -1,8 +1,13 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+﻿import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {Router, RouterLink} from '@angular/router';
+import {catchError, map, of, startWith} from 'rxjs';
 
+import {GetVehiclesService} from '../../../application/services/get-vehicles.service';
 import {VehicleSliderComponent} from '../../components';
-import type {VehicleCard} from '../../components/vehicle-slider/vehicle-slider.component';
+import type {VehicleCard} from '../../models';
+import {buildErrorState, LOADING_STATE, mapVehicleToCard} from './home-page.utils';
+import type {VehicleListState} from './home-page.utils';
 
 @Component({
   selector: 'app-home-page',
@@ -12,45 +17,39 @@ import type {VehicleCard} from '../../components/vehicle-slider/vehicle-slider.c
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePageComponent {
+  private readonly getVehiclesService = inject(GetVehiclesService);
   private readonly router = inject(Router);
 
   /**
-   * Static placeholder cards used before API integration.
+   * Signal holding the latest vehicle list state for the page.
    */
-  readonly vehicleCards: VehicleCard[] = [
-    {
-      id: 1,
-      title: 'Rocks Electric Kargo',
-      description: 'Nachhaltige Mobilität in der City, gemacht fürs Business.',
-      imageUrl: '/api-images/img_01.avif',
-      imageAlt: 'Rocks Electric Kargo',
-      priceLabel: 'Jetzt vorbestellen für CHF 8990.-',
-    },
-    {
-      id: 2,
-      title: 'Rocks Electric',
-      description: 'Die Basisausstattung für nachhaltige Mobilität – 100% elektrisch.',
-      imageUrl: '/api-images/img_02.avif',
-      imageAlt: 'Rocks Electric',
-      priceLabel: 'Jetzt vorbestellen für CHF 8990.-',
-    },
-    {
-      id: 3,
-      title: 'Rocks Electric Tekno',
-      description: 'Farbige Akzente in Elektro-Gelb setzen klare Zeichen.',
-      imageUrl: '/api-images/img_03.avif',
-      imageAlt: 'Rocks Electric Tekno',
-      priceLabel: 'Jetzt vorbestellen für CHF 8990.-',
-    },
-    {
-      id: 4,
-      title: 'Rocks Electric Klub',
-      description: 'Stylish und cool unterwegs? Akzente in Aktiv Grau.',
-      imageUrl: '/api-images/img_04.avif',
-      imageAlt: 'Rocks Electric Klub',
-      priceLabel: 'Jetzt vorbestellen für CHF 8990.-',
-    },
-  ];
+  private readonly vehiclesState = toSignal(
+    this.getVehiclesService.execute().pipe(
+      map((vehicles): VehicleListState => ({
+        status: 'success',
+        data: vehicles,
+        errorMessage: null,
+      })),
+      startWith(LOADING_STATE),
+      catchError((error: unknown) => of(buildErrorState(error))),
+    ),
+    {initialValue: LOADING_STATE},
+  );
+
+  /**
+   * True while the vehicle list is being loaded.
+   */
+  readonly isLoading = computed((): boolean => this.vehiclesState().status === 'loading');
+
+  /**
+   * Latest error message when the list request fails.
+   */
+  readonly errorMessage = computed((): string | null => this.vehiclesState().errorMessage);
+
+  /**
+   * Slider cards derived from the latest vehicle data.
+   */
+  readonly vehicleCards = computed((): VehicleCard[] => this.vehiclesState().data.map(mapVehicleToCard));
 
   /**
    * Navigate to the checkout page for the selected vehicle.
@@ -61,4 +60,3 @@ export class HomePageComponent {
     void this.router.navigate(['/checkout', vehicleId]);
   }
 }
-

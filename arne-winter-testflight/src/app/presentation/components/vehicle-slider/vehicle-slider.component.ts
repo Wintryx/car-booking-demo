@@ -9,18 +9,7 @@ import {
   PLATFORM_ID,
   ViewChild,
 } from "@angular/core";
-
-/**
- * Lightweight card model for the vehicle slider UI.
- */
-export interface VehicleCard {
-  id: number;
-  title: string;
-  description: string;
-  imageUrl: string;
-  imageAlt: string;
-  priceLabel: string;
-}
+import type {VehicleCard} from '../../models';
 
 @Component({
   selector: "app-vehicle-slider",
