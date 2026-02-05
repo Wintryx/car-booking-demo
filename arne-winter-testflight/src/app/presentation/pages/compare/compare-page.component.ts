@@ -7,6 +7,7 @@ import type {CompareHeaderCard, CompareTableSection} from './compare-page.utils'
 
 @Component({
   selector: 'app-compare-page',
+  standalone: true,
   templateUrl: './compare-page.component.html',
   styleUrl: './compare-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,19 +1,17 @@
 import type {Routes} from '@angular/router';
 
-import {CheckoutPageComponent, ComparePageComponent, HomePageComponent} from '../pages';
-
 export const routes: Routes = [
   {
     path: '',
-    component: HomePageComponent,
+    loadComponent: () => import('../pages/home/home-page.component').then((module) => module.HomePageComponent),
   },
   {
     path: 'compare',
-    component: ComparePageComponent,
+    loadComponent: () => import('../pages/compare/compare-page.component').then((module) => module.ComparePageComponent),
   },
   {
     path: 'checkout/:id',
-    component: CheckoutPageComponent,
+    loadComponent: () => import('../pages/checkout/checkout-page.component').then((module) => module.CheckoutPageComponent),
   },
 ];
 
