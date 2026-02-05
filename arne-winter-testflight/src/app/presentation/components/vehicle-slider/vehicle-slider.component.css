@@ -27,6 +27,12 @@
   z-index: 1;
 }
 
+.vehicle-slider__track::before,
+.vehicle-slider__track::after {
+  content: "";
+  flex: 0 0 calc((100% - var(--vehicle-card-width)) / 2);
+}
+
 .vehicle-slider__track::-webkit-scrollbar {
   height: 0;
 }

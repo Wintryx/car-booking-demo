@@ -41,14 +41,14 @@ export class VehicleSliderComponent {
    * Scroll the carousel to the previous set of cards.
    */
   scrollLeft(): void {
-    this.scrollByDirection(-1);
+    this.scrollToIndex(this.activeIndex() - 1);
   }
 
   /**
    * Scroll the carousel to the next set of cards.
    */
   scrollRight(): void {
-    this.scrollByDirection(1);
+    this.scrollToIndex(this.activeIndex() + 1);
   }
 
   /**
@@ -80,11 +80,11 @@ export class VehicleSliderComponent {
   }
 
   /**
-   * Scroll the track by one card width (plus gap).
+   * Scroll the track to a specific card index.
    *
-   * @param direction -1 for left, 1 for right.
+   * @param index Target card index.
    */
-  private scrollByDirection(direction: -1 | 1): void {
+  private scrollToIndex(index: number): void {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
@@ -95,7 +95,9 @@ export class VehicleSliderComponent {
     }
 
     const step = this.getScrollStep(track);
-    track.scrollBy({left: direction * step, behavior: "smooth"});
+    const clamped = Math.max(0, Math.min(index, this.cards().length - 1));
+    track.scrollTo({left: clamped * step, behavior: "smooth"});
+    this.activeIndex.set(clamped);
   }
 
   /**
