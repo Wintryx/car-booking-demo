@@ -1,8 +1,9 @@
 import { isPlatformServer } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, makeStateKey, PLATFORM_ID, TransferState } from "@angular/core";
+import type { StateKey } from "@angular/core";
 import type { Observable } from "rxjs";
-import { map, of, shareReplay, tap } from "rxjs";
+import { map, of, shareReplay, switchMap, tap } from "rxjs";
 
 import type { Vehicle } from "../../domain/entities/vehicle";
 import type { VehicleRepository } from "../../domain/repositories/vehicle.repository";
@@ -89,7 +90,35 @@ export class HttpVehicleRepository implements VehicleRepository {
       return cachedValue$;
     }
 
-    const request$ = this.http.get<ApiResponse<ApiVehicle>>(`/api/vehicles/${id}`).pipe(
+    /**
+     * Prefer the cached list request to avoid an extra HTTP call when the
+     * full vehicle list has already been loaded.
+     */
+    if (this.allVehicles$) {
+      const request$ = this.allVehicles$.pipe(
+        map((vehicles): Vehicle | null => vehicles.find((vehicle) => vehicle.id === id) ?? null),
+        switchMap((vehicle) => (vehicle ? of(vehicle) : this.requestVehicleById(id, key))),
+        shareReplay(1),
+      );
+      this.vehicleByIdCache.set(id, request$);
+      return request$;
+    }
+
+    const request$ = this.requestVehicleById(id, key);
+
+    this.vehicleByIdCache.set(id, request$);
+    return request$;
+  }
+
+  /**
+   * Fetch a vehicle by id from the mock API and update TransferState.
+   *
+   * @param id Vehicle identifier.
+   * @param key TransferState key for the vehicle.
+   * @returns Observable stream of the vehicle or null when not found.
+   */
+  private requestVehicleById(id: number, key: StateKey<Vehicle>): Observable<Vehicle | null> {
+    return this.http.get<ApiResponse<ApiVehicle>>(`/api/vehicles/${id}`).pipe(
       map((response): Vehicle => mapVehicle(response.data)),
       tap((vehicle): void => {
         if (isPlatformServer(this.platformId)) {
@@ -98,8 +127,5 @@ export class HttpVehicleRepository implements VehicleRepository {
       }),
       shareReplay(1),
     );
-
-    this.vehicleByIdCache.set(id, request$);
-    return request$;
   }
 }

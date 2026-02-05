@@ -1,15 +1,6 @@
-import {HttpErrorResponse} from '@angular/common/http';
+﻿import type {CompareCategory, CompareEquipment, Vehicle} from '../../../domain/entities/vehicle';
+import {formatChfPrice, getFirstLine} from '../../../shared';
 
-import type {CompareCategory, CompareEquipment, Vehicle} from '../../../domain/entities/vehicle';
-
-/**
- * Default error message shown when no API message is available.
- */
-const DEFAULT_ERROR_MESSAGE = 'Der Vergleich konnte nicht geladen werden. Bitte versuche es erneut.';
-/**
- * Shared formatter for CHF price labels.
- */
-const PRICE_FORMATTER = new Intl.NumberFormat('de-CH', {maximumFractionDigits: 0});
 /**
  * Ordered set of category ids that should appear in the compare table.
  */
@@ -22,18 +13,6 @@ const CATEGORY_KEY_WHITELIST: Record<string, string[]> = {
   characteristics: ['electric', 'range', 'charging_time'],
   exteriors: ['spotlight', 'glass_roof', 'vizor', 'bicolor', 'hubcaps_x', 'stripes'],
 };
-
-/**
- * UI state for the compare table request.
- */
-export interface CompareListState {
-  /** Current request status for the compare table. */
-  status: 'loading' | 'success' | 'error';
-  /** Loaded vehicles when the request succeeds. */
-  data: Vehicle[];
-  /** Optional user-facing error message for failed requests. */
-  errorMessage: string | null;
-}
 
 /**
  * Renderable cell for the comparison matrix.
@@ -84,49 +63,6 @@ export interface CompareHeaderCard {
 }
 
 /**
- * Initial loading state before the API responds.
- */
-export const LOADING_STATE: CompareListState = {
-  status: 'loading',
-  data: [],
-  errorMessage: null,
-};
-
-/**
- * Extract a user-facing error message from an HTTP error payload.
- *
- * @param error Unknown error value from the data stream.
- * @returns Message string suitable for UI display.
- */
-const getErrorMessage = (error: unknown): string => {
-  if (error instanceof HttpErrorResponse) {
-    const payload = error.error;
-    if (payload && typeof payload === 'object' && 'message' in payload) {
-      const message = String((payload as { message?: unknown }).message ?? '').trim();
-      if (message.length > 0) {
-        return message;
-      }
-    }
-  }
-
-  return DEFAULT_ERROR_MESSAGE;
-};
-
-/**
- * Build an error state for the compare table.
- *
- * @param error Unknown error value from the data stream.
- * @returns Error state with a resolved message.
- */
-export const buildErrorState = (error: unknown): CompareListState => {
-  return {
-    status: 'error',
-    data: [],
-    errorMessage: getErrorMessage(error),
-  };
-};
-
-/**
  * Create the section containing purchase-related information.
  *
  * @param vehicles Loaded vehicle list.
@@ -160,7 +96,7 @@ const formatVehiclePrice = (vehicle: Vehicle): string | null => {
     return null;
   }
 
-  return `ab CHF ${PRICE_FORMATTER.format(price)}.-`;
+  return `ab CHF ${formatChfPrice(price)}.-`;
 };
 
 /**
@@ -265,7 +201,7 @@ const resolveEquipmentLabel = (vehicles: Vehicle[], key: string): string | null 
 const mapEquipmentCell = (vehicle: Vehicle, key: string): CompareTableCell => {
   const equipment = vehicle.compareEquipments.find((item) => item.key === key);
   if (!equipment) {
-    return { text: null, isOk: false };
+    return {text: null, isOk: false};
   }
 
   return resolveEquipmentCell(equipment);
@@ -280,10 +216,10 @@ const mapEquipmentCell = (vehicle: Vehicle, key: string): CompareTableCell => {
 const resolveEquipmentCell = (equipment: CompareEquipment): CompareTableCell => {
   if (equipment.isBinary) {
     const isOk = Boolean(equipment.isBinaryValue);
-    return { text: isOk ? 'OK' : null, isOk };
+    return {text: isOk ? 'OK' : null, isOk};
   }
 
-  return { text: equipment.value ?? null, isOk: false };
+  return {text: equipment.value ?? null, isOk: false};
 };
 
 /**
@@ -310,6 +246,5 @@ const resolveHeaderImage = (vehicle: Vehicle): Vehicle['imagesMain'][number] | n
  */
 const resolveHeaderDescription = (vehicle: Vehicle): string => {
   const source = vehicle.specialDescription || vehicle.description || '';
-  const [firstLine] = source.split(/\r?\n/);
-  return (firstLine ?? '').trim();
+  return getFirstLine(source);
 };
