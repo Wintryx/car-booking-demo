@@ -47,7 +47,7 @@
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   color: var(--color-gray-800);
   background: var(--color-white);
 }

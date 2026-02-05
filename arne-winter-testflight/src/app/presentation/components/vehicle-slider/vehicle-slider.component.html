@@ -11,7 +11,7 @@
 
     <div #cardTrack class="vehicle-slider__track snap-x snap-mandatory scroll-smooth">
       @for (card of cards(); track card.id) {
-        <article class="vehicle-card snap-start">
+        <article class="vehicle-card snap-center">
           <div class="vehicle-card__image">
             <img [src]="card.imageUrl" [alt]="card.imageAlt" />
           </div>
