@@ -1,0 +1,46 @@
+<div class="vehicle-slider">
+  <div class="vehicle-slider__frame">
+    <button
+      class="vehicle-slider__arrow vehicle-slider__arrow--left"
+      type="button"
+      aria-label="Vorherige Fahrzeuge"
+      (click)="scrollLeft()"
+    >
+      ‹
+    </button>
+
+    <div #cardTrack class="vehicle-slider__track snap-x snap-mandatory scroll-smooth">
+      @for (card of cards(); track card.id) {
+        <article class="vehicle-card snap-start">
+          <div class="vehicle-card__image">
+            <img [src]="card.imageUrl" [alt]="card.imageAlt" />
+          </div>
+          <div class="vehicle-card__body">
+            <h2 class="vehicle-card__title">{{ card.title }}</h2>
+            <p class="vehicle-card__text">{{ card.description }}</p>
+          </div>
+          <button class="vehicle-card__cta" type="button" (click)="onSelect(card.id)">
+            <span>{{ card.priceLabel }}</span>
+            <span class="vehicle-card__cta-arrow">›</span>
+          </button>
+        </article>
+      }
+    </div>
+
+    <button
+      class="vehicle-slider__arrow vehicle-slider__arrow--right"
+      type="button"
+      aria-label="Nächste Fahrzeuge"
+      (click)="scrollRight()"
+    >
+      ›
+    </button>
+  </div>
+
+  <div class="vehicle-slider__pagination">
+    <span class="vehicle-slider__dot vehicle-slider__dot--active"></span>
+    <span class="vehicle-slider__dot"></span>
+    <span class="vehicle-slider__dot"></span>
+    <span class="vehicle-slider__dot"></span>
+  </div>
+</div>

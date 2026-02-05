@@ -1,9 +1,21 @@
-<section class="page">
-  <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
-    <h1
-      class="text-sm font-semibold uppercase tracking-[0.35em] text-[var(--color-gray-800)] sm:text-base"
-    >
-      Home
-    </h1>
+<section class="page home">
+  <div class="home__hero">
+    <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
+      <h1 class="home__title">WÄHLE DEIN WUNSCHMODELL</h1>
+    </div>
+  </div>
+
+  <div class="home__carousel">
+    <div class="mx-auto w-full max-w-[1200px] px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+      <app-vehicle-slider
+        [cards]="vehicleCards"
+        (selectVehicle)="onSelectVehicle($event)"
+      ></app-vehicle-slider>
+
+      <a class="home__compare" routerLink="/compare">
+        VARIANTEN VERGLEICHEN
+        <span class="home__compare-icon">⌄</span>
+      </a>
+    </div>
   </div>
 </section>

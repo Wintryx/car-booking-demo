@@ -1,12 +1,13 @@
-import { inject, Injectable } from "@angular/core";
-import type { Vehicle } from "../../domain/entities/vehicle";
-import { VEHICLE_REPOSITORY } from "../../domain/repositories/vehicle.repository";
-import type { Observable } from "rxjs";
+import {inject, Injectable} from "@angular/core";
+import type {Observable} from "rxjs";
+
+import type {Vehicle} from "../../domain/entities/vehicle";
+import {VEHICLE_REPOSITORY} from "../../domain/repositories/vehicle.repository";
 
 /**
  * Service for loading a vehicle by its identifier.
  */
-@Injectable({ providedIn: "root" })
+@Injectable({providedIn: "root"})
 export class GetVehicleByIdService {
   private readonly repository = inject(VEHICLE_REPOSITORY);
 
@@ -20,3 +21,4 @@ export class GetVehicleByIdService {
     return this.repository.getById(id);
   }
 }
+
