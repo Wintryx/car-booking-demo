@@ -6,6 +6,10 @@
  */
 export interface Vehicle {
   id: number;
+  /** Sorting index used to order vehicles in list views. */
+  sorting: number | null;
+  /** True when at least one variant provides 360-degree imagery. */
+  hasThreeSixty: boolean;
   modelText: string;
   modelCode: string | null;
   description: string;

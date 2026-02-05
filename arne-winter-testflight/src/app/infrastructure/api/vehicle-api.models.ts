@@ -15,12 +15,15 @@ export interface ApiResponse<T> {
  */
 export interface ApiVehicle {
   id: number;
+  /** Sorting index for list ordering. */
+  sorting?: number | null;
   modelText: string;
   modelCode?: string | null;
   description?: string | null;
   specialDescription?: string | null;
   priceBuy?: number | null;
   priceLease?: number | null;
+  variant?: ApiVariant[];
   compare_categories?: ApiCompareCategory[];
   compare_equipments?: ApiCompareEquipment[];
   badges?: ApiBadge[];
@@ -28,6 +31,13 @@ export interface ApiVehicle {
   imagesMain?: ApiMedia[];
   additional_fees?: ApiAdditionalFee[];
   onlineSalesUrl?: string | null;
+}
+
+/**
+ * Variant entry that can include 360-degree imagery.
+ */
+export interface ApiVariant {
+  imagesThreeSixty?: ApiMedia[];
 }
 
 /**

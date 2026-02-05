@@ -17,6 +17,18 @@ import type {
 } from '../api/vehicle-api.models';
 
 /**
+ * Determine whether the API payload contains any 360-degree imagery.
+ *
+ * @param api Raw API vehicle payload.
+ * @returns True when at least one variant includes 360 images.
+ */
+const hasThreeSixtyImages = (api: ApiVehicle): boolean => {
+  return (api.variant ?? []).some(
+    (variant): boolean => (variant.imagesThreeSixty ?? []).length > 0,
+  );
+};
+
+/**
  * Map API vehicle payload into the domain model.
  *
  * @param api Raw API vehicle payload.
@@ -25,6 +37,8 @@ import type {
 export const mapVehicle = (api: ApiVehicle): Vehicle => {
   return {
     id: api.id,
+    sorting: api.sorting ?? null,
+    hasThreeSixty: hasThreeSixtyImages(api),
     modelText: api.modelText,
     modelCode: api.modelCode ?? null,
     description: api.description ?? '',
