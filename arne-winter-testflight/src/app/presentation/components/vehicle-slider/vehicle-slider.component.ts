@@ -56,17 +56,6 @@ export class VehicleSliderComponent {
   }
 
   /**
-   * Track cards by id for efficient rendering.
-   *
-   * @param _index List index.
-   * @param card Current card.
-   * @returns Stable identifier for the card.
-   */
-  trackById(_index: number, card: VehicleCard): number {
-    return card.id;
-  }
-
-  /**
    * Scroll the track by one card width (plus gap).
    *
    * @param direction -1 for left, 1 for right.

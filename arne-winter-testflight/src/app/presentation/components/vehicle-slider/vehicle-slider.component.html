@@ -1,4 +1,4 @@
-<div class="vehicle-slider">
+﻿<div class="vehicle-slider">
   <div class="vehicle-slider__frame">
     <button
       class="vehicle-slider__arrow vehicle-slider__arrow--left"
@@ -6,22 +6,29 @@
       aria-label="Vorherige Fahrzeuge"
       (click)="scrollLeft()"
     >
-      ‹
+      &#8249;
     </button>
 
     <div #cardTrack class="vehicle-slider__track snap-x snap-mandatory scroll-smooth">
       @for (card of cards(); track card.id) {
         <article class="vehicle-card snap-center">
           <div class="vehicle-card__image">
-            <img [src]="card.imageUrl" [alt]="card.imageAlt" />
+            <img class="vehicle-card__image-main" [src]="card.imageUrl" [alt]="card.imageAlt" />
+            @if (card.hasThreeSixty) {
+              <img
+                class="vehicle-card__badge"
+                src="/api-images/360degrees.svg"
+                alt="360 Grad"
+              />
+            }
           </div>
           <div class="vehicle-card__body">
             <h2 class="vehicle-card__title">{{ card.title }}</h2>
             <p class="vehicle-card__text">{{ card.description }}</p>
           </div>
           <button class="vehicle-card__cta" type="button" (click)="onSelect(card.id)">
-            <span>{{ card.priceLabel }}</span>
-            <span class="vehicle-card__cta-arrow">›</span>
+            <span class="vehicle-card__cta-text">{{ card.priceLabel }}</span>
+            <span class="vehicle-card__cta-chevron">&#8250;</span>
           </button>
         </article>
       }
@@ -30,10 +37,10 @@
     <button
       class="vehicle-slider__arrow vehicle-slider__arrow--right"
       type="button"
-      aria-label="Nächste Fahrzeuge"
+      aria-label="N&auml;chste Fahrzeuge"
       (click)="scrollRight()"
     >
-      ›
+      &#8250;
     </button>
   </div>
 
