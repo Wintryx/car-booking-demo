@@ -1,4 +1,4 @@
-{
+﻿{
     "success": true,
     "data": [
       {
@@ -18,7 +18,7 @@
         "isNewCar": true,
         "estimatedDeliveryDate": null,
         "estimatedDeliveryDateOnlyMonth": true,
-        "sorting": 1,
+        "sorting": 2,
         "estimatedDeliveryDateText": "in 4 Monaten",
         "modelCodeInside": "1665",
         "cardBannerText": null,
@@ -2474,7 +2474,7 @@
         "isNewCar": true,
         "estimatedDeliveryDate": null,
         "estimatedDeliveryDateOnlyMonth": true,
-        "sorting": 3,
+        "sorting": 4,
         "estimatedDeliveryDateText": "in 4 Monaten",
         "modelCodeInside": "1665",
         "cardBannerText": null,
@@ -4594,7 +4594,7 @@
         "isNewCar": true,
         "estimatedDeliveryDate": null,
         "estimatedDeliveryDateOnlyMonth": true,
-        "sorting": 2,
+        "sorting": 3,
         "estimatedDeliveryDateText": "in 4 Monaten",
         "modelCodeInside": "1665",
         "cardBannerText": null,
@@ -7039,7 +7039,7 @@
         "isNewCar": true,
         "estimatedDeliveryDate": null,
         "estimatedDeliveryDateOnlyMonth": true,
-        "sorting": 4,
+        "sorting": 1,
         "estimatedDeliveryDateText": "in 4 Monaten",
         "modelCodeInside": "1665",
         "cardBannerText": null,
