@@ -7,6 +7,7 @@ import {
   input,
   output,
   PLATFORM_ID,
+  signal,
   ViewChild,
 } from "@angular/core";
 import type {VehicleCard} from '../../models';
@@ -28,6 +29,10 @@ export class VehicleSliderComponent {
    * Emits the selected vehicle id when a card CTA is clicked.
    */
   readonly selectVehicle = output<number>();
+  /**
+   * Current active card index for pagination dots.
+   */
+  readonly activeIndex = signal(0);
   @ViewChild("cardTrack")
   private readonly cardTrack?: ElementRef<HTMLDivElement>;
   private readonly platformId = inject(PLATFORM_ID);
@@ -44,6 +49,25 @@ export class VehicleSliderComponent {
    */
   scrollRight(): void {
     this.scrollByDirection(1);
+  }
+
+  /**
+   * Update the active index based on the current scroll position.
+   */
+  onTrackScroll(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const track = this.cardTrack?.nativeElement;
+    if (!track) {
+      return;
+    }
+
+    const step = this.getScrollStep(track);
+    const nextIndex = Math.round(track.scrollLeft / step);
+    const clamped = Math.max(0, Math.min(nextIndex, this.cards().length - 1));
+    this.activeIndex.set(clamped);
   }
 
   /**
