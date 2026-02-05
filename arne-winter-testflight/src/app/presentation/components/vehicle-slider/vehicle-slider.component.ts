@@ -1,7 +1,7 @@
 import {isPlatformBrowser, NgOptimizedImage} from "@angular/common";
-import type {ElementRef} from "@angular/core";
+import type {ElementRef,
+  AfterViewInit} from "@angular/core";
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   effect,
