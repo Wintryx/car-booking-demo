@@ -56,18 +56,6 @@ module.exports = [
       '@typescript-eslint/explicit-function-return-type': 'error',
       '@angular-eslint/prefer-on-push-component-change-detection': 'error',
       '@angular-eslint/prefer-standalone': 'error',
-      'simple-import-sort/imports': [
-        'error',
-        {
-          groups: [
-            ['^\\u0000'],
-            ['^@angular', '^@?\\w'],
-            ['^@/'],
-            ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
-            ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
-          ],
-        },
-      ],
       'simple-import-sort/exports': 'error',
     },
   },
