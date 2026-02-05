@@ -17,15 +17,34 @@ import type {
 } from '../api/vehicle-api.models';
 
 /**
- * Determine whether the API payload contains any 360-degree imagery.
+ * Determine whether the API payload contains enough 360-degree imagery.
  *
  * @param api Raw API vehicle payload.
- * @returns True when at least one variant includes 360 images.
+ * @returns True when the variant imagery meets the badge threshold.
  */
 const hasThreeSixtyImages = (api: ApiVehicle): boolean => {
-  return (api.variant ?? []).some(
-    (variant): boolean => (variant.imagesThreeSixty ?? []).length > 0,
-  );
+  const totalFrames = (api.variant ?? []).reduce((sum, variant): number => {
+    return sum + (variant.imagesThreeSixty ?? []).length;
+  }, 0);
+
+  return totalFrames >= 26;
+};
+
+/**
+ * Resolve a primary media collection, falling back to the first variant payload.
+ *
+ * @param api Raw API vehicle payload.
+ * @param key Media field to read from the variant.
+ * @returns Media list for the vehicle.
+ */
+const resolveVariantMedia = (api: ApiVehicle, key: 'images' | 'imagesMain'): ApiMedia[] => {
+  const primary = api[key] ?? [];
+  if (primary.length > 0) {
+    return primary;
+  }
+
+  const [variant] = api.variant ?? [];
+  return variant?.[key] ?? [];
 };
 
 /**
@@ -35,6 +54,9 @@ const hasThreeSixtyImages = (api: ApiVehicle): boolean => {
  * @returns Normalized domain vehicle.
  */
 export const mapVehicle = (api: ApiVehicle): Vehicle => {
+  const imagesMain = resolveVariantMedia(api, 'imagesMain');
+  const images = resolveVariantMedia(api, 'images');
+
   return {
     id: api.id,
     sorting: api.sorting ?? null,
@@ -48,8 +70,8 @@ export const mapVehicle = (api: ApiVehicle): Vehicle => {
     compareCategories: (api.compare_categories ?? []).map(mapCompareCategory),
     compareEquipments: (api.compare_equipments ?? []).map(mapCompareEquipment),
     badges: (api.badges ?? []).map(mapBadge),
-    images: (api.images ?? []).map(mapMedia),
-    imagesMain: (api.imagesMain ?? []).map(mapMedia),
+    images: images.map(mapMedia),
+    imagesMain: imagesMain.map(mapMedia),
     additionalFees: (api.additional_fees ?? []).map(mapAdditionalFee),
     onlineSalesUrl: api.onlineSalesUrl ?? null,
   };

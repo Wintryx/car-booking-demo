@@ -37,6 +37,11 @@ export interface ApiVehicle {
  * Variant entry that can include 360-degree imagery.
  */
 export interface ApiVariant {
+  /** Primary marketing images attached to the variant. */
+  imagesMain?: ApiMedia[];
+  /** Additional gallery images for the variant. */
+  images?: ApiMedia[];
+  /** Optional 360-degree image sequence. */
   imagesThreeSixty?: ApiMedia[];
 }
 

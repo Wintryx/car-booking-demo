@@ -4,16 +4,7 @@ import type {Vehicle} from '../../../domain/entities/vehicle';
 import type {VehicleCard} from '../../models';
 
 /**
- * Lookup table mapping vehicle ids to local card images.
- */
-const VEHICLE_IMAGE_BY_ID: Record<number, string> = {
-  6: '/api-images/img_01.avif',
-  2: '/api-images/img_02.avif',
-  5: '/api-images/img_03.avif',
-  4: '/api-images/img_04.avif',
-};
-/**
- * Fallback image URL used when a vehicle id is not mapped.
+ * Fallback image URL used when the API does not provide imagery.
  */
 const FALLBACK_IMAGE_URL = '/api-images/img_01.avif';
 /**
@@ -108,18 +99,36 @@ const getVehiclePriceLabel = (vehicle: Vehicle): string => {
 };
 
 /**
+ * Resolve the primary marketing image for a vehicle.
+ *
+ * @param vehicle Domain vehicle data.
+ * @returns Best-fit media entry for the home slider.
+ */
+const getVehicleImage = (vehicle: Vehicle): Vehicle['imagesMain'][number] | null => {
+  const [primary] = vehicle.imagesMain;
+  if (primary) {
+    return primary;
+  }
+
+  const [fallback] = vehicle.images;
+  return fallback ?? null;
+};
+
+/**
  * Convert a domain vehicle into a lightweight slider card model.
  *
  * @param vehicle Domain vehicle data.
  * @returns Presentation card data for the slider.
  */
 export const mapVehicleToCard = (vehicle: Vehicle): VehicleCard => {
+  const image = getVehicleImage(vehicle);
+
   return {
     id: vehicle.id,
     title: vehicle.modelText,
     description: getVehicleDescription(vehicle),
-    imageUrl: VEHICLE_IMAGE_BY_ID[vehicle.id] ?? FALLBACK_IMAGE_URL,
-    imageAlt: vehicle.modelText,
+    imageUrl: image?.url ?? FALLBACK_IMAGE_URL,
+    imageAlt: image?.alternativeText ?? vehicle.modelText,
     priceLabel: getVehiclePriceLabel(vehicle),
     hasThreeSixty: vehicle.hasThreeSixty,
   };
