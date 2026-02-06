@@ -1,8 +1,8 @@
-import {inject, Injectable} from "@angular/core";
-import type {Observable} from "rxjs";
+import {inject, Injectable} from '@angular/core';
+import type {Observable} from 'rxjs';
 
-import type {Vehicle} from "../../domain/entities/vehicle";
-import {VEHICLE_REPOSITORY} from "../../domain/repositories/vehicle.repository";
+import {VEHICLE_REPOSITORY} from '@domain';
+import type {Vehicle} from '@domain';
 
 /**
  * Service for loading a vehicle by its identifier.

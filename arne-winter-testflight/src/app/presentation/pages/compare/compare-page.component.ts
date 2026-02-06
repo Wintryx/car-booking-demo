@@ -1,7 +1,7 @@
 ﻿import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
 import {Router} from '@angular/router';
 
-import {VehicleListStore} from '../../state';
+import {VehicleListStore} from '@presentation/state';
 import {buildCompareHeaderCards, buildCompareSections} from './compare-page.utils';
 import type {CompareHeaderCard, CompareTableSection} from './compare-page.utils';
 

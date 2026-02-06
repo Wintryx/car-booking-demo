@@ -3,8 +3,8 @@ import {computed, inject, Injectable} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {catchError, map, of, startWith} from 'rxjs';
 
-import {GetVehiclesService} from '../../application/services/get-vehicles.service';
-import type {Vehicle} from '../../domain/entities/vehicle';
+import {GetVehiclesService} from '@application/services/get-vehicles.service';
+import type {Vehicle} from '@domain';
 
 /**
  * Default error message shown when no API message is available.

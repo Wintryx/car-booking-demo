@@ -1,9 +1,9 @@
 ﻿import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 
-import {VehicleSliderComponent} from '../../components';
-import type {VehicleCard} from '../../models';
-import {VehicleListStore} from '../../state';
+import {VehicleSliderComponent} from '@presentation/components';
+import type {VehicleCard} from '@presentation/models';
+import {VehicleListStore} from '@presentation/state';
 import {mapVehicleToCard} from './home-page.utils';
 
 @Component({

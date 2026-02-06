@@ -6,7 +6,7 @@ import type {
   CompareKey,
   MediaImage,
   Vehicle,
-} from '../../domain/entities/vehicle';
+} from '@domain';
 import type {
   ApiAdditionalFee,
   ApiBadge,

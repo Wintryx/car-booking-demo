@@ -1,6 +1,6 @@
-﻿import type {Vehicle} from '../../../domain/entities/vehicle';
-import {formatChfPrice, getFirstLine} from '../../../shared';
-import type {VehicleCard} from '../../models';
+﻿import type {Vehicle} from '@domain';
+import {formatChfPrice, getFirstLine} from '@shared';
+import type {VehicleCard} from '@presentation/models';
 
 /**
  * Extract a short description line for the home page cards.
@@ -63,3 +63,4 @@ export const mapVehicleToCard = (vehicle: Vehicle): VehicleCard => {
     hasThreeSixty: vehicle.hasThreeSixty,
   };
 };
+

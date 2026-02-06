@@ -1,5 +1,5 @@
-﻿import type {CompareCategory, CompareEquipment, Vehicle} from '../../../domain/entities/vehicle';
-import {formatChfPrice, getFirstLine} from '../../../shared';
+﻿import type {CompareCategory, CompareEquipment, Vehicle} from '@domain';
+import {formatChfPrice, getFirstLine} from '@shared';
 
 /**
  * Ordered set of category ids that should appear in the compare table.
@@ -248,3 +248,4 @@ const resolveHeaderDescription = (vehicle: Vehicle): string => {
   const source = vehicle.specialDescription || vehicle.description || '';
   return getFirstLine(source);
 };
+

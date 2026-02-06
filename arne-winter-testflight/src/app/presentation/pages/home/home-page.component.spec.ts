@@ -1,8 +1,8 @@
 ﻿import {TestBed} from "@angular/core/testing";
 import type {Observable} from "rxjs";
 import {of} from "rxjs";
-import {GetVehiclesService} from "../../../application/services/get-vehicles.service";
-import type {Vehicle} from "../../../domain/entities/vehicle";
+import {GetVehiclesService} from '@application/services/get-vehicles.service';
+import type {Vehicle} from '@domain';
 import {HomePageComponent} from "./home-page.component";
 
 describe("HomePageComponent", (): void => {
@@ -25,3 +25,4 @@ describe("HomePageComponent", (): void => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 });
+

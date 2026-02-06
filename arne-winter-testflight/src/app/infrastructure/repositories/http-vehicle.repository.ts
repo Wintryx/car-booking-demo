@@ -5,8 +5,7 @@ import type { StateKey } from "@angular/core";
 import type { Observable } from "rxjs";
 import { map, of, shareReplay, switchMap, tap } from "rxjs";
 
-import type { Vehicle } from "../../domain/entities/vehicle";
-import type { VehicleRepository } from "../../domain/repositories/vehicle.repository";
+import type { Vehicle, VehicleRepository } from "@domain";
 import type { ApiResponse, ApiVehicle } from "../api/vehicle-api.models";
 import { mapVehicle } from "../mappers/vehicle.mapper";
 
