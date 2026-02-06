@@ -32,6 +32,8 @@ export interface Vehicle {
  */
 export interface CompareCategory {
   id: number;
+  /** Optional sorting index for category ordering. */
+  sorting: number | null;
   categoryId: string;
   label: string;
   compareKeys: CompareKey[];
@@ -43,6 +45,8 @@ export interface CompareCategory {
 export interface CompareKey {
   id: number;
   key: string;
+  /** Optional sorting index for key ordering within a category. */
+  sorting: number | null;
 }
 
 /**

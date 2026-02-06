@@ -50,6 +50,8 @@ export interface ApiVariant {
  */
 export interface ApiCompareCategory {
   id: number;
+  /** Optional sorting index for display order. */
+  sorting?: number | null;
   categoryId: string;
   label: string;
   compareKeys: ApiCompareKey[];
@@ -61,6 +63,8 @@ export interface ApiCompareCategory {
 export interface ApiCompareKey {
   id: number;
   key: string;
+  /** Optional sorting index for display order. */
+  sorting?: number | null;
 }
 
 /**

@@ -86,12 +86,14 @@ export const mapVehicle = (api: ApiVehicle): Vehicle => {
 const mapCompareCategory = (api: ApiCompareCategory): CompareCategory => {
   return {
     id: api.id,
-    categoryId: api.categoryId,
+    sorting: api.sorting ?? null,
+    categoryId: api.categoryId.trim(),
     label: api.label,
     compareKeys: (api.compareKeys ?? []).map(
       (key): CompareKey => ({
         id: key.id,
-        key: key.key,
+        key: key.key.trim(),
+        sorting: key.sorting ?? null,
       }),
     ),
   };
@@ -109,7 +111,7 @@ const mapCompareEquipment = (api: ApiCompareEquipment): CompareEquipment => {
     label: api.label,
     value: api.value ?? null,
     isBinary: api.isBinary,
-    key: api.key,
+    key: api.key.trim(),
     isBinaryValue: api.isBinaryValue ?? null,
   };
 };
