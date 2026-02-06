@@ -1,22 +1,22 @@
-﻿import {TestBed} from "@angular/core/testing";
-import type {Observable} from "rxjs";
-import {of} from "rxjs";
-import {GetVehiclesService} from '@application/services/get-vehicles.service';
-import type {Vehicle} from '@domain';
+import {signal} from "@angular/core";
+import {TestBed} from "@angular/core/testing";
+import {RouterTestingModule} from "@angular/router/testing";
+
+import type {Vehicle} from "@domain";
+import {VehicleListStore} from "@presentation/state";
 import {HomePageComponent} from "./home-page.component";
 
 describe("HomePageComponent", (): void => {
   beforeEach(async (): Promise<void> => {
+    const vehicleListStoreStub = {
+      isLoading: signal(false),
+      errorMessage: signal<string | null>(null),
+      vehicles: signal<Vehicle[]>([]),
+    };
+
     await TestBed.configureTestingModule({
-      imports: [HomePageComponent],
-      providers: [
-        {
-          provide: GetVehiclesService,
-          useValue: {
-            execute: (): Observable<Vehicle[]> => of<Vehicle[]>([]),
-          },
-        },
-      ],
+      imports: [HomePageComponent, RouterTestingModule],
+      providers: [{provide: VehicleListStore, useValue: vehicleListStoreStub}],
     }).compileComponents();
   });
 
@@ -25,4 +25,3 @@ describe("HomePageComponent", (): void => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 });
-
