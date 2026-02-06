@@ -1,8 +1,8 @@
-﻿<div class="vehicle-slider">
-  <div class="vehicle-slider__frame">
+<div class="relative">
+  <div class="relative px-4">
     @if (showArrows()) {
       <button
-        class="vehicle-slider__arrow vehicle-slider__arrow--left"
+        class="absolute left-3 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-[1.1rem] text-white md:h-9 md:w-9"
         type="button"
         aria-label="Vorherige Fahrzeuge"
         (click)="scrollLeft()"
@@ -13,30 +13,46 @@
 
     <div
       #cardTrack
-      class="vehicle-slider__track snap-x snap-mandatory scroll-smooth"
+      class="relative flex gap-6 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth justify-start lg:justify-center scroll-px-[calc((100%-230px)/2)] md:scroll-px-[calc((100%-270px)/2)] before:content-[''] before:flex-none before:w-[calc((100%-230px)/2)] md:before:w-[calc((100%-270px)/2)] after:content-[''] after:flex-none after:w-[calc((100%-230px)/2)] md:after:w-[calc((100%-270px)/2)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:h-0"
       (scroll)="onTrackScroll()"
     >
       @for (card of cards(); track card.id) {
-        <article class="vehicle-card snap-center">
-          <div class="vehicle-card__image">
+        <article
+          class="vehicle-card snap-center snap-always flex-none w-[230px] md:w-[270px] border border-[var(--color-gray-200)] bg-white flex flex-col"
+        >
+          <div class="relative flex h-[180px] items-center justify-center bg-[var(--color-surface-card)] p-2">
             @if (card.imageUrl) {
-              <img class="vehicle-card__image-main" [src]="card.imageUrl" [alt]="card.imageAlt"/>
+              <img class="h-full w-full object-contain" [src]="card.imageUrl" [alt]="card.imageAlt" />
             }
             @if (card.hasThreeSixty) {
-              <img
-                class="vehicle-card__badge"
-                ngSrc="/uploads/360degrees.svg"
-                alt="360 Grad"
-                height="128" width="128"/>
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <img
+                  class="w-[62px] max-md:w-[50px] opacity-75"
+                  ngSrc="/uploads/360degrees.svg"
+                  alt="360 Grad"
+                  height="128"
+                  width="128"
+                />
+              </div>
             }
           </div>
-          <div class="vehicle-card__body">
-            <h2 class="vehicle-card__title">{{ card.title }}</h2>
-            <p class="vehicle-card__text">{{ card.description }}</p>
+          <div class="grid gap-2 p-4">
+            <h2 class="m-0 text-[0.85rem] font-semibold text-[var(--color-gray-800)]">{{ card.title }}</h2>
+            <p class="m-0 text-[0.75rem] text-[var(--color-gray-600)]">{{ card.description }}</p>
           </div>
-          <button class="vehicle-card__cta" type="button" (click)="onSelect(card.id)">
-            <span class="vehicle-card__cta-text">{{ card.priceLabel }}</span>
-            <span class="vehicle-card__cta-chevron">&#8250;</span>
+          <button
+            class="relative mt-auto flex min-h-[46px] w-full items-center bg-black px-3 py-2 text-left text-[0.75rem] text-white overflow-hidden"
+            type="button"
+            (click)="onSelect(card.id)"
+          >
+            <span class="relative z-10 whitespace-nowrap pr-[72px]">{{ card.priceLabel }}</span>
+            <span class="absolute right-0 top-0 z-20 flex h-full w-[56px] items-center justify-center text-[1.25rem] font-bold text-black">
+              &#8250;
+            </span>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute right-[-1px] top-[-1px] h-[calc(100%+2px)] w-[72px] bg-[var(--color-accent-yellow)] [clip-path:polygon(32%_0%,_100%_0%,_100%_100%,_0%_100%)]"
+            ></span>
           </button>
         </article>
       }
@@ -44,7 +60,7 @@
 
     @if (showArrows()) {
       <button
-        class="vehicle-slider__arrow vehicle-slider__arrow--right"
+        class="absolute right-3 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-[1.1rem] text-white md:h-9 md:w-9"
         type="button"
         aria-label="N&auml;chste Fahrzeuge"
         (click)="scrollRight()"
@@ -55,9 +71,15 @@
   </div>
 
   @if (showArrows()) {
-    <div class="vehicle-slider__pagination">
+    <div class="flex justify-center gap-2 pb-4 pt-4">
       @for (card of cards(); track card.id; let i = $index) {
-        <span class="vehicle-slider__dot" [class.vehicle-slider__dot--active]="i === activeIndex()"></span>
+        <span
+          [class]="
+            i === activeIndex()
+              ? 'h-[2px] w-[22px] bg-black/70'
+              : 'h-[2px] w-[22px] bg-black/20'
+          "
+        ></span>
       }
     </div>
   }
