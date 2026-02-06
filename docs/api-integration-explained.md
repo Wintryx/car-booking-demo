@@ -37,24 +37,30 @@ This document explains how the current API integration works, which files are in
 - `src/app/app.config.ts`
   - Registers the interceptor and repository binding.
 
+### State (UI-facing)
+- `src/app/presentation/state/vehicle-list.store.ts`
+  - Central store for the vehicle list (loading/error/vehicles/sortedVehicles).
+
 ## 2) Request Flow (Example: Home Page)
 
-1. UI calls `GetVehiclesService.execute()`.
+1. UI reads `VehicleListStore`.
    - File: `src/app/presentation/pages/home/home-page.component.ts`
-2. Service calls `VehicleRepository.getAll()`.
+2. Store calls `GetVehiclesService.execute()` once.
+   - File: `src/app/presentation/state/vehicle-list.store.ts`
+3. Service calls `VehicleRepository.getAll()`.
    - File: `src/app/application/services/get-vehicles.service.ts`
-3. `HttpVehicleRepository` requests `GET /api/vehicles`.
+4. `HttpVehicleRepository` requests `GET /api/vehicles`.
    - File: `src/app/infrastructure/repositories/http-vehicle.repository.ts`
-4. `mock-api.interceptor` intercepts the request.
+5. `mock-api.interceptor` intercepts the request.
    - File: `src/app/infrastructure/api/mock-api.interceptor.ts`
-5. Interceptor loads JSON via `MockApiDataSource`.
+6. Interceptor loads JSON via `MockApiDataSource`.
    - File: `src/app/infrastructure/api/mock-api.data-source.ts`
-6. Response is delayed by 300 ms.
+7. Response is delayed by 300 ms.
    - File: `src/app/infrastructure/api/mock-api.interceptor.ts`
-7. Repository maps API -> domain (mapper).
+8. Repository maps API -> domain (mapper).
    - File: `src/app/infrastructure/mappers/vehicle.mapper.ts`
-8. UI receives normalized data.
-   - File: `src/app/presentation/pages/home/home-page.component.ts`
+9. Store exposes normalized data to the UI.
+   - File: `src/app/presentation/state/vehicle-list.store.ts`
 
 ## 3) Why It Feels "Complex"
 

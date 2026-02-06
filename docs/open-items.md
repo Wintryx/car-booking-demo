@@ -13,16 +13,11 @@ Purpose: keep a short list of outstanding tasks and risks to re-check before fin
 - Confirm behavior when the API provides no image (current behavior: image is not rendered).
 
 ## Compare Page (B)
-- Build the compare page layout to match `compare.png`.
-- Render categories and rows from `compare_categories` and `compare_equipments` (use `isBinary`/`isBinaryValue` vs `value`).
-- Ensure card click navigates to `/checkout/:id`.
+- Ensure card click navigates to `/checkout/:id` (and that keyboard access is still acceptable).
 
 ## Checkout Page (C)
-- Implement the checkout UI per `checkout.png`.
-- Add base validation; "Weiter" should only `console.log` the form data.
-- Steps 2 and 3 remain intentionally unimplemented.
+- Verify validation messages spacing (no layout jump) across all fields.
 
 ## Quality and Tooling
-- If ESLint still flags type-only imports for `AfterViewInit`, switch to `import type`.
 - Decide whether to fully use `NgOptimizedImage` (ngSrc + width/height for main images) or remove it.
 - Add Vitest coverage for key mappers/services/components (minimal smoke tests).

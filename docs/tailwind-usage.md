@@ -1,4 +1,4 @@
-﻿# Tailwind Usage Notes and Reference Links
+# Tailwind Usage Notes and Reference Links
 
 This document merges local usage notes with a curated list of Tailwind documentation links.
 
@@ -56,7 +56,7 @@ We are not using custom options yet; defaults apply.
 ## When classes don't apply
 Checklist:
 1) `@import "tailwindcss";` still present in `src/styles.css`
-2) `postcss.config.mjs` exists and uses `@tailwindcss/postcss`
+2) `.postcssrc.json` exists and uses `@tailwindcss/postcss`
 3) Dev server restarted after config changes
 
 ## Reference Links

@@ -15,13 +15,13 @@ This document complements `docs/ui-spec.md` and the readme.md requirements.
 - Text primary: near black (#222 / #333).
 - Text secondary: medium grey (#666 / #777).
 - Footer: black (#0A0A0A).
-- Accent yellow (CTA + 360 badge): Opel yellow (approx. #E5E100).
+- Accent yellow (CTA + 360 badge): Opel yellow (#F7FF14).
 
 Use Tailwind for layout and spacing; add minimal custom CSS only for exact visuals.
 
 ## Data Sources
-- Vehicles: `api-data/response.json` (copied to `public/api-data/response.json`).
-- Images: `public/api-images/` and `public/api-images/Opel-Logo_2017.png`.
+- Vehicles: `public/api-data/response.json`.
+- Images: `public/uploads/` (vehicle images, Opel logo, 360 badge).
 
 ## Routing (Must Match readme.md)
 - `/` -> Home
@@ -30,52 +30,47 @@ Use Tailwind for layout and spacing; add minimal custom CSS only for exact visua
 
 ---
 
-# A) Home Page (WÃ¤hle dein Wunschmodell)
+# A) Home Page (Wähle dein Wunschmodell)
 
 ## Layout Anatomy
 - Thin header with Opel logo.
-- Wide title band: center aligned "WÃ„HLE DEIN WUNSCHMODELL".
+- Wide title band: center aligned "WÄHLE DEIN WUNSCHMODELL".
 - Slider area: 4 cards visible on desktop (horizontal scroll / scroll-snap).
 - Pagination dots centered below cards.
 - CTA link centered below: "VARIANTEN VERGLEICHEN" with down chevron.
 
 ## Card Anatomy
 - Vehicle image centered on light grey card.
-- Title + 1â€“2 line description.
-- Bottom CTA strip: black bar with price text left; yellow square/triangle with arrow on right.
-- Some cards show a yellow "360" overlay above the vehicle (badge driven).
+- Title + 1–2 line description.
+- Bottom CTA strip: black bar with price text left; yellow angled CTA on right.
+- Some cards show a yellow "360" overlay above the vehicle (badge driven by API).
 
 ## Angular Structure (Suggested)
 - `HomePageComponent` (page shell, fetch vehicles).
-- `ModelCarouselComponent` (scroll-snap wrapper).
-- `ModelCardComponent` (vehicle card with CTA).
+- `VehicleSliderComponent` (scroll-snap wrapper + navigation).
 
 ## Behavior
 - Clicking a card or CTA -> navigate to `/checkout/:id`.
 - "Varianten vergleichen" -> `/compare`.
-- Slider uses CSS scroll-snap; left/right arrow buttons optional.
+- Slider uses CSS scroll-snap; left/right arrow buttons optional when overflow exists.
 
 ---
 
 # B) Compare Page (Vergleich)
 
 ## Layout Anatomy
-- 5-column grid: 1 label column + 4 vehicle columns.
+- 5-column grid: 1 label column + N vehicle columns.
 - Top area per vehicle: image, title, short text, "Zum Fahrzeug" button.
-- Price row: "ab CHF 8990.-" beneath each vehicle.
+- Purchase row: "Online Kaufen" with price in each vehicle column.
 - Comparison matrix: category headings on left, values per vehicle on right.
 
 ## Data Mapping Rules (from readme.md)
-- Categories from `compare_categories` and `compare_equipments`.
-- If `isBinary` is true:
-  - display OK/check only when `isBinaryValue` is true.
-- If `isBinary` is false:
-  - display `value`.
+- Kategorien aus `compare_categories` und Werte aus `compare_equipments`.
+- `isBinary = true` -> OK/Check nur wenn `isBinaryValue = true`.
+- `isBinary = false` -> `value` anzeigen.
 
 ## Angular Structure (Suggested)
 - `ComparePageComponent` (page shell, fetch vehicles).
-- `CompareTableComponent` (grid + data mapping).
-- `CompareCellComponent` (optional for binary/non-binary rendering).
 
 ## Behavior
 - "Zum Fahrzeug" -> `/checkout/:id`.
@@ -88,7 +83,7 @@ Use Tailwind for layout and spacing; add minimal custom CSS only for exact visua
 ## Layout Anatomy
 - Two columns: form left, summary right.
 - Step indicator: 1/2/3 with yellow circles; step 1 active.
-- Intro text + numbered steps list (1â€“5).
+- Intro text + numbered steps list (1–5).
 - Form section title: "DEINE DATEN".
 - Inputs arranged in two-column rows where applicable.
 - Checkbox: data protection.
@@ -111,8 +106,8 @@ Use Tailwind for layout and spacing; add minimal custom CSS only for exact visua
 ---
 
 # Responsiveness (Rudimentary)
-- Home: cards become horizontal scroll on mobile; 1â€“2 cards visible.
-- Compare: wrap or allow horizontal scroll; label column fixed if possible.
+- Home: cards become horizontal scroll on mobile; 1–2 cards visible.
+- Compare: allow horizontal scroll; label column left.
 - Checkout: stack summary below form on narrow screens.
 
 ---

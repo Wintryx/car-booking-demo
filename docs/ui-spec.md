@@ -12,16 +12,16 @@ Zweck: visuelle Spezifikation fuer die spaetere Umsetzung. Keine Implementation 
 - Card-Aufbau:
   - Bild oben, darunter Titel + Kurztext.
   - Unterer Balken: schwarz mit Preistext links.
-  - Rechts im Balken: gelbes Quadrat mit Pfeil.
+  - Rechts im Balken: gelbes, angeschraegtes CTA-Feld mit Chevron.
   - Teilweise gelbes "360" Overlay ueber dem Fahrzeugbild.
 - CTA unter Slider: "VARIANTEN VERGLEICHEN" zentriert mit Chevron.
 - CTA-Link: fuehrt zur Vergleich-Seite (`/compare`).
 - Footer: schwarzer Block mit Links (Impressum / Datenschutz Richtlinie) und kleinem Disclaimer-Text.
 
 ## Vergleich (images/compare.png)
-- Layout: linke Spalte fuer Kategorien + Labels, rechts 4 Fahrzeugspalten.
+- Layout: linke Spalte fuer Kategorien + Labels, rechts Fahrzeugspalten.
 - Top-Karten je Fahrzeug: Bild, Titel, kurzer Text, Button "Zum Fahrzeug".
-- Preiszeile: "ab CHF 8990.-" unter den Karten.
+- Preiszeile: Preis wird in der Zeile "Online Kaufen" dargestellt.
 - Tabelle: feine horizontale Linien; Werte je Spalte.
 - Binary-Features: Haken/OK; non-binary: Wertetext.
 
