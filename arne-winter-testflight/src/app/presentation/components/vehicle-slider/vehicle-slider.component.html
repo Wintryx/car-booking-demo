@@ -16,7 +16,7 @@
       class="relative flex gap-6 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth justify-start lg:justify-center scroll-px-[calc((100%-230px)/2)] md:scroll-px-[calc((100%-270px)/2)] before:content-[''] before:flex-none before:w-[calc((100%-230px)/2)] md:before:w-[calc((100%-270px)/2)] after:content-[''] after:flex-none after:w-[calc((100%-230px)/2)] md:after:w-[calc((100%-270px)/2)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:h-0"
       (scroll)="onTrackScroll()"
     >
-      @for (card of cards(); track card.id) {
+      @for (card of cards(); track card.id; let i = $index) {
         <article
           class="vehicle-card group relative snap-center snap-always flex-none w-[230px] md:w-[270px] border border-[var(--color-gray-200)] bg-white flex flex-col cursor-pointer transition-shadow hover:shadow-lg"
           (click)="onSelect(card.id)"
@@ -26,8 +26,14 @@
         >
           <div class="relative flex h-[180px] items-center justify-center bg-[var(--color-surface-card)] p-2">
             @if (card.imageUrl) {
-              <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                   [src]="card.imageUrl" [alt]="card.imageAlt"/>
+              <img
+                class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                [src]="card.imageUrl"
+                [alt]="card.imageAlt"
+                [attr.loading]="i < 2 ? 'eager' : 'lazy'"
+                decoding="async"
+                [attr.fetchpriority]="i === 0 ? 'high' : null"
+              />
             }
             @if (card.hasThreeSixty) {
               <div class="pointer-events-none absolute inset-0 flex items-center justify-center">

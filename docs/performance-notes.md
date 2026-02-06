@@ -3,6 +3,10 @@
 This document collects optional performance optimizations that are not strictly required for the current scope,
 but could be considered if the app grows or performance becomes a concern.
 
+## Current Implementation Notes
+- Slider images use `loading="lazy"`, `decoding="async"`, and `fetchpriority="high"` for the first card.
+- This improves initial render without altering layout.
+
 ## Potential Improvements
 - **Image optimization:** Switch to `NgOptimizedImage` for vehicle assets, set explicit `width`/`height`, and add `priority` for above-the-fold images.
 - **Content visibility:** Use `content-visibility: auto` for long sections (e.g., compare table) to reduce initial render cost.

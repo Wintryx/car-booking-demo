@@ -1,4 +1,4 @@
-﻿# Planned Optimizations (Scan 2026-02-06)
+# Planned Optimizations (Scan 2026-02-06)
 
 Zweck: Sammelstelle fuer Beobachtungen aus dem Repo-Scan gegen `readme.md`. Diese Punkte sind *nicht* zwingend, aber sollten vor Abgabe nochmals geprueft werden.
 
@@ -6,7 +6,7 @@ Zweck: Sammelstelle fuer Beobachtungen aus dem Repo-Scan gegen `readme.md`. Dies
 - Assets/Paths: Daten werden aus `public/api-data/response.json` geladen, Bilder liegen in `public/uploads/`. Das ist konsistent im Code, weicht aber vom Readme-Hinweis "api-data" / "api-images" ab. Falls gewuenscht, im Doku-Teil ergaenzen/angleichen.
 
 ## Performance- und Qualitaets-Notizen
-- Slider-Bilder: Hauptbilder im Slider sind normale `<img>` ohne `loading="lazy"`/`decoding="async"` oder `ngSrc`. Fuer "performance best practices" waere Lazy-Loading/Optimized-Image sinnvoll.
+- Slider-Bilder: Lazy-Loading/Decoding ist aktiv, erster Slot nutzt `fetchpriority="high"`. Falls gewuenscht, auf `NgOptimizedImage` umstellen.
 
 ## A11y/UX Hinweise
 - Slider-Karten sind `role="button"` + `tabindex`, reagieren aber nur auf Klick. Fuer Tastaturbedienung waere ein `keydown` (Enter/Space) oder echte `<button>`-Struktur besser.
