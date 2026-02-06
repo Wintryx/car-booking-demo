@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "start-local": "npm run start -- --host 0.0.0.0 --port 4200",
+    "start:local": "npm run start -- --host 0.0.0.0 --port 4200",
     "start:prod": "node dist/arne-winter-testflight/server/server.mjs",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
