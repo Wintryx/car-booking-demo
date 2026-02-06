@@ -8,6 +8,7 @@
     "start:prod": "node dist/arne-winter-testflight/server/server.mjs",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
+    "prod": "npm run build:prod && npm run start:prod",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "eslint \"src/**/*.{ts,html}\" --max-warnings=0",
