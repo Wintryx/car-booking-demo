@@ -1,33 +1,35 @@
-﻿<section class="page home">
-  <div class="home__hero">
-    <div class="mx-auto w-full max-w-300 px-4 py-6 sm:px-6 lg:px-8">
-      <h1 class="home__title">W&Auml;HLE DEIN WUNSCHMODELL</h1>
-    </div>
+<section class="page bg-[var(--color-surface-muted)]">
+  <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <h1
+      class="text-center text-[0.9rem] font-medium uppercase tracking-[0.35rem] text-[var(--color-gray-800)] max-md:text-[0.8rem] max-md:tracking-[0.25rem]"
+    >
+      W&Auml;HLE DEIN WUNSCHMODELL
+    </h1>
   </div>
 
-  <div class="home__carousel">
-    <div class="mx-auto w-full max-w-300 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
-      @if (isLoading()) {
-        <div class="home__state home__state--loading" role="status" aria-live="polite">
-          Fahrzeuge werden geladen...
-        </div>
-      } @else if (errorMessage()) {
-        <div class="home__state home__state--error" role="alert">
-          {{ errorMessage() }}
-        </div>
-      } @else {
-        <app-vehicle-slider
-          [cards]="vehicleCards()"
-          (selectVehicle)="onSelectVehicle($event)"
-        ></app-vehicle-slider>
-      }
+  <div class="mx-auto w-full max-w-[1200px] px-4 pb-8 pt-2 sm:px-6 lg:px-8 lg:max-w-[1320px]">
+    @if (isLoading()) {
+      <div class="flex items-center justify-center py-8 text-center text-[0.75rem] text-[var(--color-gray-600)]"
+           role="status" aria-live="polite">
+        Fahrzeuge werden geladen...
+      </div>
+    } @else if (errorMessage()) {
+      <div class="flex items-center justify-center py-8 text-center text-[0.75rem] text-[var(--color-error)]"
+           role="alert">
+        {{ errorMessage() }}
+      </div>
+    } @else {
+      <app-vehicle-slider [cards]="vehicleCards()" (selectVehicle)="onSelectVehicle($event)"></app-vehicle-slider>
+    }
 
-      <a class="home__compare" routerLink="/compare">
-        VARIANTEN VERGLEICHEN
-        <span class="home__compare-icon">
-          &#8964;
-        </span>
-      </a>
-    </div>
+    <a
+      class="mt-4 flex w-full items-center justify-center gap-3 py-6 text-[0.7rem] font-semibold uppercase tracking-[0.2rem] text-[var(--color-gray-800)]"
+      routerLink="/compare"
+    >
+      VARIANTEN VERGLEICHEN
+      <span class="inline-flex items-center justify-center text-[1.3rem] leading-none -translate-y-[7px]">
+        &#8964;
+      </span>
+    </a>
   </div>
 </section>
