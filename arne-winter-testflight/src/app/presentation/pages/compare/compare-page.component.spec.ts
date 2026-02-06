@@ -4,7 +4,7 @@ import {Router} from "@angular/router";
 
 import type {Vehicle} from "@domain";
 import {VehicleListStore} from "@presentation/state";
-import {ComparePageComponent} from "./compare-page.component";
+import {ComparePageComponent} from "@presentation/pages";
 
 describe("ComparePageComponent", (): void => {
   beforeEach(async (): Promise<void> => {

@@ -4,7 +4,7 @@ import {RouterTestingModule} from "@angular/router/testing";
 
 import type {Vehicle} from "@domain";
 import {VehicleListStore} from "@presentation/state";
-import {HomePageComponent} from "./home-page.component";
+import {HomePageComponent} from "@presentation/pages";
 
 describe("HomePageComponent", (): void => {
   beforeEach(async (): Promise<void> => {
