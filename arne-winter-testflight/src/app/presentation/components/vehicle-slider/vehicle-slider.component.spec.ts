@@ -50,8 +50,9 @@ describe("VehicleSliderComponent", (): void => {
     fixture.detectChanges();
 
     const emitSpy = vi.spyOn(fixture.componentInstance.selectVehicle, "emit");
-    const button = fixture.debugElement.query(By.css("button"));
-    button.triggerEventHandler("click");
+    const card = fixture.debugElement.query(By.css(".vehicle-card"));
+    expect(card).toBeTruthy();
+    card!.triggerEventHandler("click");
 
     expect(emitSpy).toHaveBeenCalledWith(42);
   });
