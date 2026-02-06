@@ -36,8 +36,10 @@ describe('VehicleSliderComponent', (): void => {
     ]);
     fixture.detectChanges();
 
-    const titleNodes = fixture.nativeElement.querySelectorAll('h2') as NodeListOf<HTMLElement>;
-    const titles = Array.from(titleNodes, (node) => (node.textContent ?? '').trim());
+    const titleNodes = fixture.nativeElement.querySelectorAll('h2');
+    const titles = Array.from(titleNodes).map((node) =>
+      node instanceof HTMLElement ? (node.textContent ?? '').trim() : '',
+    );
     expect(titles).toContain('Rocks Electric');
     expect(titles).toContain('Rocks Electric Tekno');
   });
