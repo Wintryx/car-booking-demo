@@ -7,13 +7,15 @@
     </h1>
   </div>
 
-  <div class="mx-auto w-full max-w-[1200px] px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+  <div class="mx-auto w-full max-w-[1200px] px-4 pb-8 pt-2 sm:px-6 lg:px-8 lg:max-w-[1320px]">
     @if (isLoading()) {
-      <div class="flex items-center justify-center py-8 text-center text-[0.75rem] text-[var(--color-gray-600)]" role="status" aria-live="polite">
+      <div class="flex items-center justify-center py-8 text-center text-[0.75rem] text-[var(--color-gray-600)]"
+           role="status" aria-live="polite">
         Fahrzeuge werden geladen...
       </div>
     } @else if (errorMessage()) {
-      <div class="flex items-center justify-center py-8 text-center text-[0.75rem] text-[var(--color-error)]" role="alert">
+      <div class="flex items-center justify-center py-8 text-center text-[0.75rem] text-[var(--color-error)]"
+           role="alert">
         {{ errorMessage() }}
       </div>
     } @else {
@@ -25,7 +27,9 @@
       routerLink="/compare"
     >
       VARIANTEN VERGLEICHEN
-      <span class="inline-flex items-center justify-center text-[1.2rem] leading-none">&#8964;</span>
+      <span class="inline-flex items-center justify-center text-[1.3rem] leading-none -translate-y-[7px]">
+        &#8964;
+      </span>
     </a>
   </div>
 </section>
