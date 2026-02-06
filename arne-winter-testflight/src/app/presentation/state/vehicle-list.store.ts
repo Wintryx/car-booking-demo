@@ -5,6 +5,7 @@ import {catchError, map, of, startWith} from 'rxjs';
 
 import {GetVehiclesService} from '@application/services/get-vehicles.service';
 import type {Vehicle} from '@domain';
+import {sortVehiclesBySorting} from '@shared';
 
 /**
  * Default error message shown when no API message is available.
@@ -105,4 +106,9 @@ export class VehicleListStore {
    * Loaded vehicles for the UI layers.
    */
   readonly vehicles = computed((): Vehicle[] => this.state().data);
+
+  /**
+   * Vehicles sorted by backend sorting index (optional on-demand view).
+   */
+  readonly sortedVehicles = computed((): Vehicle[] => sortVehiclesBySorting(this.vehicles()));
 }

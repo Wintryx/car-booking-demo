@@ -10,22 +10,6 @@ import type { ApiResponse, ApiVehicle } from "../api/vehicle-api.models";
 import { mapVehicle } from "../mappers/vehicle.mapper";
 
 /**
- * Sort vehicles using the backend-provided sorting index.
- *
- * Items without a sorting value are placed at the end.
- *
- * @param vehicles Normalized vehicles to sort.
- * @returns Sorted vehicle list.
- */
-const sortVehicles = (vehicles: Vehicle[]): Vehicle[] => {
-  return [...vehicles].sort((left, right): number => {
-    const leftSort = left.sorting ?? Number.MAX_SAFE_INTEGER;
-    const rightSort = right.sorting ?? Number.MAX_SAFE_INTEGER;
-    return leftSort - rightSort;
-  });
-};
-
-/**
  * Http-based repository that fetches vehicles via the mock API.
  *
  * Uses TransferState on the server to avoid duplicate client requests
@@ -55,7 +39,7 @@ export class HttpVehicleRepository implements VehicleRepository {
 
     if (!this.allVehicles$) {
       this.allVehicles$ = this.http.get<ApiResponse<ApiVehicle[]>>("/api/vehicles").pipe(
-        map((response): Vehicle[] => sortVehicles(response.data.map(mapVehicle))),
+        map((response): Vehicle[] => response.data.map(mapVehicle)),
         tap((vehicles): void => {
           if (isPlatformServer(this.platformId)) {
             this.transferState.set(this.allKey, vehicles);
