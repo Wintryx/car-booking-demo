@@ -11,7 +11,9 @@ This document merges local usage notes with a curated list of Tailwind documenta
   - `@import "tailwindcss";`
   - This uses the `tailwindcss` package export `index.css`.
 - PostCSS config:
-  - `arne-winter-testflight/postcss.config.mjs` registers `@tailwindcss/postcss`.
+  - `arne-winter-testflight/.postcssrc.json` registers `@tailwindcss/postcss`.
+  - Angular's builder only reads JSON-based PostCSS configs (`.postcssrc.json` or `postcss.config.json`).
+  - `postcss.config.mjs`/`postcss.config.js` are ignored by Angular and will not enable Tailwind.
 
 ## Tailwind Package Exports (local package)
 From `tailwindcss/package.json`, the following CSS entry points exist:
