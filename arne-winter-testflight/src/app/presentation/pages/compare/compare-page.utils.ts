@@ -93,7 +93,7 @@ const buildPurchaseSection = (vehicles: Vehicle[]): CompareTableSection => {
 const formatVehiclePrice = (vehicle: Vehicle): string | null => {
   const price = vehicle.priceBuy ?? vehicle.priceLease;
   if (price === null || price === undefined) {
-    return null;
+    return '-';
   }
 
   return `ab CHF ${formatChfPrice(price)}.-`;

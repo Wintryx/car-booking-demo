@@ -2,6 +2,8 @@
 
 Dieses Dokument dient als kompakte Referenz für die Nutzung von Tailwind CSS in diesem Projekt. Es fokussiert sich auf die Systematik und häufig genutzte Muster.
 
+Hinweis: Siehe auch `docs/tailwind-usage.md` für die vollständigen Links und Integrationshinweise.
+
 ## 1. Grundsyntax & Logik
 
 Tailwind-Klassen folgen meist dem Schema:
