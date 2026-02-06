@@ -9,7 +9,6 @@ Zweck: Sammelstelle fuer Beobachtungen aus dem Repo-Scan gegen `readme.md`. Dies
 
 ## Performance- und Qualitaets-Notizen
 - Slider-Bilder: Hauptbilder im Slider sind normale `<img>` ohne `loading="lazy"`/`decoding="async"` oder `ngSrc`. Fuer "performance best practices" waere Lazy-Loading/Optimized-Image sinnvoll.
-- Compare-Layout: Compare nutzt relativ viel CSS (Sticky-Label, Tabellenlinien). Home/Checkout nutzen mehr Tailwind. Falls "Tailwind-first" konsistent sein soll, muesste Compare weiter refaktoriert werden.
 
 ## A11y/UX Hinweise
 - Slider-Karten sind `role="button"` + `tabindex`, reagieren aber nur auf Klick. Fuer Tastaturbedienung waere ein `keydown` (Enter/Space) oder echte `<button>`-Struktur besser.

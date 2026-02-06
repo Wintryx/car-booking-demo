@@ -1,1 +1,3 @@
-/* Tailwind utilities handle the compare page styling. */
+:host {
+  display: block;
+}
