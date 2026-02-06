@@ -1,27 +1,29 @@
-import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
-import {toSignal} from '@angular/core/rxjs-interop';
-import {ReactiveFormsModule} from '@angular/forms';
-import {ActivatedRoute} from '@angular/router';
-import {map} from 'rxjs';
+import {ChangeDetectionStrategy, Component, computed, inject} from "@angular/core";
+import {toSignal} from "@angular/core/rxjs-interop";
+import {ReactiveFormsModule} from "@angular/forms";
+import {ActivatedRoute} from "@angular/router";
+import {map} from "rxjs";
 
-import type {Vehicle} from '@domain';
-import {VehicleListStore} from '@presentation/state';
-import {PATTERN_ERROR_MESSAGES} from './checkout-page.models';
-import type {CheckoutFormField, CheckoutSummary} from './checkout-page.models';
+import type {Vehicle} from "@domain";
+import {VehicleListStore} from "@presentation/state";
+import {CheckoutStepsComponent} from "./components/checkout-steps/checkout-steps.component";
+import {CheckoutSummaryComponent} from "./components/checkout-summary/checkout-summary.component";
+import type {CheckoutFormField, CheckoutSummary} from "./checkout-page.models";
+import {PATTERN_ERROR_MESSAGES} from "./checkout-page.models";
 import {
   buildCheckoutSummary,
   createCheckoutForm,
   isPatternErrorField,
   NOT_FOUND_MESSAGE,
   parseVehicleId,
-} from './checkout-page.utils';
+} from "./checkout-page.utils";
 
 @Component({
-  selector: 'app-checkout-page',
+  selector: "app-checkout-page",
   standalone: true,
-  imports: [ReactiveFormsModule],
-  templateUrl: './checkout-page.component.html',
-  styleUrl: './checkout-page.component.css',
+  imports: [CheckoutStepsComponent, CheckoutSummaryComponent, ReactiveFormsModule],
+  templateUrl: "./checkout-page.component.html",
+  styleUrl: "./checkout-page.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutPageComponent {
@@ -37,7 +39,7 @@ export class CheckoutPageComponent {
    * Current vehicle id extracted from the route.
    */
   readonly vehicleId = toSignal(
-    this.route.paramMap.pipe(map((params) => parseVehicleId(params.get('id')))),
+    this.route.paramMap.pipe(map((params) => parseVehicleId(params.get("id")))),
     {initialValue: null},
   );
 
@@ -100,15 +102,15 @@ export class CheckoutPageComponent {
       return null;
     }
 
-    if (control.errors['required'] || control.errors['requiredTrue']) {
-      return 'Pflichtfeld';
+    if (control.errors["required"] || control.errors["requiredTrue"]) {
+      return "Pflichtfeld";
     }
 
-    if (control.errors['pattern']) {
-      return isPatternErrorField(field) ? PATTERN_ERROR_MESSAGES[field] : 'Bitte gültigen Wert eingeben';
+    if (control.errors["pattern"]) {
+      return isPatternErrorField(field) ? PATTERN_ERROR_MESSAGES[field] : "Bitte gültigen Wert eingeben";
     }
 
-    return 'Bitte gültigen Wert eingeben';
+    return "Bitte gültigen Wert eingeben";
   }
 
   /**

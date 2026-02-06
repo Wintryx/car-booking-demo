@@ -1,240 +1,225 @@
-<section class="page checkout">
-  <div class="checkout__container">
-    <div class="checkout__steps" aria-label="Checkout Schritte">
-      <div class="checkout__step checkout__step--active">
-        <span class="checkout__step-index">1</span>
-        <span class="checkout__step-label">Kontaktdaten</span>
-      </div>
-      <div class="checkout__step">
-        <span class="checkout__step-index">2</span>
-        <span class="checkout__step-label">Abholung/Lieferung</span>
-      </div>
-      <div class="checkout__step">
-        <span class="checkout__step-index">3</span>
-        <span class="checkout__step-label">Kaufvertrag</span>
+<section class="page bg-white">
+  <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_38%]">
+    <div class="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="w-full max-w-[780px] lg:ml-auto">
+        <app-checkout-steps></app-checkout-steps>
+
+        <div class="mt-6">
+          <div>
+            <p class="mb-3 text-[0.875rem] font-semibold text-[var(--color-gray-800)]">
+              So einfach kaufst du dein Wunschauto online:
+            </p>
+            <ol
+              class="m-0 list-decimal pl-5 text-[0.75rem] leading-6 text-[var(--color-gray-600)] marker:font-semibold"
+            >
+              <li>Kontaktdaten eingeben</li>
+              <li>Wunschtermin für Abholung oder Lieferung angeben</li>
+              <li>Zusatzleistungen wählen</li>
+              <li>Anzahlung (CHF 500.-) leisten und Kaufvertrag abschliessen</li>
+              <li>Fertig! Dein Wunschauto wartet schon auf dich!</li>
+            </ol>
+          </div>
+
+          <div class="my-6 h-px bg-[var(--color-gray-200)]"></div>
+
+          <div class="mb-6">
+            <h2 class="mb-2 text-[1.2rem] font-light uppercase tracking-[0.2rem] text-[var(--color-gray-800)]">
+              DEINE DATEN
+            </h2>
+            <p class="text-[0.75rem] text-[var(--color-gray-600)]">
+              Für den Kaufvertrag fülle die folgenden Angaben bitte vollständig aus.
+            </p>
+          </div>
+
+          @if (isLoading()) {
+            <p class="mb-6 text-[0.75rem] text-[var(--color-gray-600)]">Lade Fahrzeug...</p>
+          } @else if (errorMessage() || notFoundMessage()) {
+            <p class="mb-6 text-[0.75rem] text-[var(--color-error)]">
+              {{ errorMessage() ?? notFoundMessage() }}
+            </p>
+          }
+
+          <form class="grid gap-4" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <div class="grid grid-cols-1 gap-4">
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('salutation') }}
+                </div>
+                <div class="flex items-center gap-4 text-[0.75rem] text-[var(--color-gray-800)]">
+                  <label class="inline-flex items-center gap-2">
+                    <input type="radio" formControlName="salutation" value="Frau" class="accent-black"/>
+                    <span>Frau</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2">
+                    <input type="radio" formControlName="salutation" value="Herr" class="accent-black"/>
+                    <span>Herr</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('firstName') }}
+                </div>
+                <label class="sr-only" for="firstName">Vorname</label>
+                <input
+                  id="firstName"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="text"
+                  formControlName="firstName"
+                  placeholder="Vorname"
+                  autocomplete="given-name"
+                  [attr.aria-invalid]="isFieldInvalid('firstName')"
+                />
+              </div>
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('lastName') }}
+                </div>
+                <label class="sr-only" for="lastName">Nachname</label>
+                <input
+                  id="lastName"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="text"
+                  formControlName="lastName"
+                  placeholder="Nachname"
+                  autocomplete="family-name"
+                  [attr.aria-invalid]="isFieldInvalid('lastName')"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[minmax(0,1fr)_120px] gap-4 max-md:grid-cols-1">
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('street') }}
+                </div>
+                <label class="sr-only" for="street">Strasse</label>
+                <input
+                  id="street"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="text"
+                  formControlName="street"
+                  placeholder="Strasse"
+                  autocomplete="address-line1"
+                  [attr.aria-invalid]="isFieldInvalid('street')"
+                />
+              </div>
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('houseNumber') }}
+                </div>
+                <label class="sr-only" for="houseNumber">Nr.</label>
+                <input
+                  id="houseNumber"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="text"
+                  inputmode="numeric"
+                  formControlName="houseNumber"
+                  placeholder="Nr."
+                  autocomplete="address-line2"
+                  [attr.aria-invalid]="isFieldInvalid('houseNumber')"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[120px_minmax(0,1fr)] gap-4 max-md:grid-cols-1">
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('postalCode') }}
+                </div>
+                <label class="sr-only" for="postalCode">PLZ</label>
+                <input
+                  id="postalCode"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="text"
+                  inputmode="numeric"
+                  formControlName="postalCode"
+                  placeholder="PLZ"
+                  autocomplete="postal-code"
+                  [attr.aria-invalid]="isFieldInvalid('postalCode')"
+                />
+              </div>
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('city') }}
+                </div>
+                <label class="sr-only" for="city">Ort</label>
+                <input
+                  id="city"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="text"
+                  formControlName="city"
+                  placeholder="Ort"
+                  autocomplete="address-level2"
+                  [attr.aria-invalid]="isFieldInvalid('city')"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('email') }}
+                </div>
+                <label class="sr-only" for="email">E-Mail-Adresse</label>
+                <input
+                  id="email"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="email"
+                  formControlName="email"
+                  placeholder="E-Mail-Adresse"
+                  autocomplete="email"
+                  [attr.aria-invalid]="isFieldInvalid('email')"
+                />
+              </div>
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('phone') }}
+                </div>
+                <label class="sr-only" for="phone">Deine Telefonnummer</label>
+                <input
+                  id="phone"
+                  class="w-full border border-[var(--color-gray-200)] bg-white px-3 py-2 text-[0.75rem] text-[var(--color-gray-800)] aria-[invalid=true]:border-[var(--color-error)]"
+                  type="tel"
+                  inputmode="tel"
+                  formControlName="phone"
+                  placeholder="Deine Telefonnummer*"
+                  autocomplete="tel"
+                  [attr.aria-invalid]="isFieldInvalid('phone')"
+                />
+              </div>
+            </div>
+
+            <div class="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_180px] sm:items-center">
+              <div class="grid gap-1">
+                <div class="min-h-[0.9rem] text-[0.65rem] text-[var(--color-error)]" aria-live="polite">
+                  {{ getFieldError('privacyAccepted') }}
+                </div>
+                <label class="inline-flex items-center gap-2 text-[0.75rem] text-[var(--color-gray-800)]">
+                  <input type="checkbox" formControlName="privacyAccepted" class="accent-black"/>
+                  <span>Ich habe die Datenschutzerklärung gelesen und verstanden.*</span>
+                </label>
+              </div>
+              <div class="sm:justify-self-end">
+                <button
+                  class="w-full bg-[var(--color-gray-200)] px-4 py-2 text-[0.75rem] text-[var(--color-gray-600)] enabled:bg-[var(--color-gray-800)] enabled:text-white disabled:cursor-not-allowed sm:w-[180px]"
+                  type="submit"
+                  [disabled]="form.invalid"
+                >
+                  Weiter
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
 
-    <div class="checkout__layout">
-      <div class="checkout__form-panel">
-        <div class="checkout__intro">
-          <p class="checkout__intro-title">So einfach kaufst du dein Wunschauto online:</p>
-          <ol class="checkout__intro-list">
-            <li>Kontaktdaten eingeben</li>
-            <li>Wunschtermin für Abholung oder Lieferung angeben</li>
-            <li>Zusatzleistungen wählen</li>
-            <li>Anzahlung (CHF 500.-) leisten und Kaufvertrag abschliessen</li>
-            <li>Fertig! Dein Wunschauto wartet schon auf dich!</li>
-          </ol>
-        </div>
-
-        <div class="checkout__divider"></div>
-
-        <div class="checkout__form-header">
-          <h2 class="checkout__form-title">DEINE DATEN</h2>
-          <p class="checkout__form-subtitle">
-            Für den Kaufvertrag fülle die folgenden Angaben bitte vollständig aus.
-          </p>
-        </div>
-
-        @if (isLoading()) {
-          <p class="checkout__status">Lade Fahrzeug...</p>
-        } @else if (errorMessage() || notFoundMessage()) {
-          <p class="checkout__status checkout__status--error">{{ errorMessage() ?? notFoundMessage() }}</p>
-        }
-
-        <form class="checkout-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-          <div class="checkout-form__row checkout-form__row--full">
-            <div class="checkout-field checkout-field--radio">
-              <div class="checkout-field__error" aria-live="polite">
-                {{ getFieldError('salutation') }}
-              </div>
-              <div class="checkout-field__radio-group">
-                <label class="checkout-field__radio">
-                  <input type="radio" formControlName="salutation" value="Frau" />
-                  <span>Frau</span>
-                </label>
-                <label class="checkout-field__radio">
-                  <input type="radio" formControlName="salutation" value="Herr" />
-                  <span>Herr</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="checkout-form__row">
-            <div class="checkout-field">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('firstName') }}</div>
-              <label class="checkout__sr-only" for="firstName">Vorname</label>
-              <input
-                id="firstName"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('firstName')"
-                type="text"
-                formControlName="firstName"
-                placeholder="Vorname"
-                autocomplete="given-name"
-              />
-            </div>
-            <div class="checkout-field">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('lastName') }}</div>
-              <label class="checkout__sr-only" for="lastName">Nachname</label>
-              <input
-                id="lastName"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('lastName')"
-                type="text"
-                formControlName="lastName"
-                placeholder="Nachname"
-                autocomplete="family-name"
-              />
-            </div>
-          </div>
-
-          <div class="checkout-form__row checkout-form__row--street">
-            <div class="checkout-field checkout-field--wide">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('street') }}</div>
-              <label class="checkout__sr-only" for="street">Strasse</label>
-              <input
-                id="street"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('street')"
-                type="text"
-                formControlName="street"
-                placeholder="Strasse"
-                autocomplete="address-line1"
-              />
-            </div>
-            <div class="checkout-field checkout-field--narrow">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('houseNumber') }}</div>
-              <label class="checkout__sr-only" for="houseNumber">Nr.</label>
-              <input
-                id="houseNumber"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('houseNumber')"
-                type="text"
-                inputmode="numeric"
-                formControlName="houseNumber"
-                placeholder="Nr."
-                autocomplete="address-line2"
-              />
-            </div>
-          </div>
-
-          <div class="checkout-form__row checkout-form__row--postal">
-            <div class="checkout-field checkout-field--narrow">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('postalCode') }}</div>
-              <label class="checkout__sr-only" for="postalCode">PLZ</label>
-              <input
-                id="postalCode"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('postalCode')"
-                type="text"
-                inputmode="numeric"
-                formControlName="postalCode"
-                placeholder="PLZ"
-                autocomplete="postal-code"
-              />
-            </div>
-            <div class="checkout-field checkout-field--wide">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('city') }}</div>
-              <label class="checkout__sr-only" for="city">Ort</label>
-              <input
-                id="city"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('city')"
-                type="text"
-                formControlName="city"
-                placeholder="Ort"
-                autocomplete="address-level2"
-              />
-            </div>
-          </div>
-
-          <div class="checkout-form__row">
-            <div class="checkout-field">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('email') }}</div>
-              <label class="checkout__sr-only" for="email">E-Mail-Adresse</label>
-              <input
-                id="email"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('email')"
-                type="email"
-                formControlName="email"
-                placeholder="E-Mail-Adresse"
-                autocomplete="email"
-              />
-            </div>
-            <div class="checkout-field">
-              <div class="checkout-field__error" aria-live="polite">{{ getFieldError('phone') }}</div>
-              <label class="checkout__sr-only" for="phone">Deine Telefonnummer</label>
-              <input
-                id="phone"
-                class="checkout-field__input"
-                [class.checkout-field__input--invalid]="isFieldInvalid('phone')"
-                type="tel"
-                inputmode="tel"
-                formControlName="phone"
-                placeholder="Deine Telefonnummer*"
-                autocomplete="tel"
-              />
-            </div>
-          </div>
-
-          <div class="checkout-form__row checkout-form__row--full">
-            <div class="checkout-field checkout-field--checkbox">
-              <div class="checkout-field__error" aria-live="polite">
-                {{ getFieldError('privacyAccepted') }}
-              </div>
-              <label class="checkout-field__checkbox">
-                <input type="checkbox" formControlName="privacyAccepted" />
-                <span>Ich habe die Datenschutzerklärung gelesen und verstanden.*</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="checkout-form__actions">
-            <button class="checkout-form__submit" type="submit" [disabled]="form.invalid">
-              Weiter
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <aside class="checkout__summary-panel">
-        <div class="checkout-summary">
-          <div class="checkout-summary__header">
-            <p class="checkout-summary__title">{{ summary().title }}</p>
-          </div>
-          <div class="checkout-summary__image">
-            @if (summary().imageUrl) {
-              <img
-                [src]="summary().imageUrl"
-                [alt]="summary().imageAlt"
-                loading="lazy"
-                decoding="async"
-              />
-            }
-          </div>
-          <div class="checkout-summary__rows">
-            <div class="checkout-summary__row">
-              <span>Preis</span>
-              <span>{{ summary().priceLabel }}</span>
-            </div>
-            <div class="checkout-summary__row checkout-summary__row--divider">
-              <span>Anzahlung</span>
-              <span>{{ summary().downPaymentLabel }}</span>
-            </div>
-            <div class="checkout-summary__row checkout-summary__row--total">
-              <span>Restzahlung</span>
-              <span>{{ summary().remainingLabel }}</span>
-            </div>
-          </div>
-          <p class="checkout-summary__note">
-            * Nettopreis inkl. MWST, Ablieferungspauschale und aller gültigen Promotionen.
-          </p>
-        </div>
-      </aside>
-    </div>
+    <aside class="bg-[var(--color-surface-muted)] px-4 py-6 sm:px-6 lg:px-8 lg:py-8 flex items-start justify-center">
+      <app-checkout-summary class="flex w-full justify-center" [summary]="summary()"></app-checkout-summary>
+    </aside>
   </div>
 </section>

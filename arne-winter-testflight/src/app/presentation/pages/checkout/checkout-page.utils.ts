@@ -44,7 +44,7 @@ export const POSTAL_CODE_PATTERN = /^\d{5}$/;
 /**
  * Validation pattern for phone numbers (tolerant format).
  */
-export const PHONE_PATTERN = /^[0-9 +()\-]{6,}$/;
+export const PHONE_PATTERN = /^[0-9 +()-]{6,}$/;
 
 /**
  * Create the reactive checkout form with validation rules.
