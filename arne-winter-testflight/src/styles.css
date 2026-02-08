@@ -2,8 +2,6 @@
 
 :root {
   --font-sans: "Source Sans 3", "Helvetica Neue", "Segoe UI", sans-serif;
-  --color-black: #000000;
-  --color-white: #ffffff;
   --color-gray-100: #f2f2f2;
   --color-gray-200: #d7d7d7;
   --color-gray-600: #6b6b6b;
@@ -13,31 +11,7 @@
   --color-surface-card: #f7f7f7;
   --color-accent-yellow: #f7ff14;
   --color-error: #b00020;
-  --layout-max-width: 1200px;
-  --layout-padding-x: 1rem;
-  --layout-padding-y: 1rem;
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 0.75rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
-  --font-size-xs: 0.625rem;
-  --font-size-sm: 0.75rem;
-  --font-size-base: 0.875rem;
-  --line-height-tight: 1.2;
-  --line-height-base: 1.5;
-}
-
-@media (max-width: 768px) {
-  :root {
-    --layout-padding-x: 0.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --layout-padding-x: 0.5rem;
-  }
+  --layout-max-width-wide: 1920px;
 }
 
 *,
@@ -47,11 +21,12 @@
 }
 
 body {
-  overflow-y: scroll;
+  /* Reserviert den Platz fuer den Scrollbalken immer, verhindert Layout-Springen */
+  scrollbar-gutter: stable;
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   color: var(--color-gray-800);
-  background: var(--color-white);
+  background: #ffffff;
 }
 
 

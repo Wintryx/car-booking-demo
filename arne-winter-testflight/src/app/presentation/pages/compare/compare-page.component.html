@@ -1,5 +1,5 @@
-<section class="page bg-white py-6 sm:py-8">
-  <div class="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+<section class="bg-white py-6 sm:py-8">
+  <div class="mx-auto w-full max-w-[var(--layout-max-width-wide)] px-4 sm:px-6 lg:px-8">
     <h1
       class="mb-6 text-[0.9rem] font-semibold uppercase tracking-[0.35rem] text-[var(--color-gray-800)] max-md:text-[0.8rem] max-md:tracking-[0.25rem]"
     >
@@ -16,8 +16,9 @@
       } @else if (errorMessage()) {
         <p class="mb-4 text-[0.75rem] text-[var(--color-error)]">{{ errorMessage() }}</p>
       } @else {
-        <table class="w-max table-fixed border-collapse text-left" aria-label="Fahrzeugvergleichstabelle">
-          <thead>
+        <div class="mx-auto w-max">
+          <table class="w-max table-fixed border-collapse text-left" aria-label="Fahrzeugvergleichstabelle">
+            <thead>
             <tr class="align-top">
               <th
                 scope="col"
@@ -72,50 +73,55 @@
                 </th>
               }
             </tr>
-          </thead>
-          <tbody>
-            @for (section of sections(); track section.id) {
-              <tr class="align-top">
-                <th
-                  scope="row"
-                  class="sticky left-0 z-20 w-[180px] min-w-[180px] bg-white pr-4 text-right text-[0.75rem] font-semibold tracking-[0.03rem] text-[var(--color-gray-800)] pt-[1.3rem] pb-[0.6rem] sm:w-[200px] sm:min-w-[200px] lg:w-[210px] lg:min-w-[210px]"
-                >
-                  {{ section.title }}
-                </th>
-                @for (card of headerCards(); track card.id) {
-                  <td
-                    class="w-[170px] min-w-[170px] border-l border-[var(--color-gray-200)] pt-[1.3rem] pb-[0.6rem] last:border-r sm:w-[176px] sm:min-w-[176px] lg:w-[188px] lg:min-w-[188px]"
-                  ></td>
-                }
-              </tr>
-              @for (row of section.rows; track row.label) {
+            </thead>
+            <tbody>
+              @for (section of sections(); track section.id) {
                 <tr class="align-top">
                   <th
                     scope="row"
-                    class="sticky left-0 z-20 w-[180px] min-w-[180px] bg-white pr-4 text-right text-[0.66rem] font-normal leading-4 text-[var(--color-gray-600)] py-[0.45rem] sm:w-[200px] sm:min-w-[200px] lg:w-[210px] lg:min-w-[210px]"
+                    class="sticky left-0 z-20 w-[180px] min-w-[180px] bg-white pr-4 text-right text-[0.75rem] font-semibold tracking-[0.03rem] text-[var(--color-gray-800)] pt-[1.3rem] pb-[0.6rem] sm:w-[200px] sm:min-w-[200px] lg:w-[210px] lg:min-w-[210px]"
                   >
-                    {{ row.label }}
+                    {{ section.title }}
                   </th>
-                  @for (cell of row.cells; track $index) {
+                  @for (card of headerCards(); track card.id) {
                     <td
-                      class="w-[170px] min-w-[170px] border-l border-[var(--color-gray-200)] px-4 py-[0.45rem] text-[0.66rem] leading-4 text-[var(--color-gray-800)] border-b border-[var(--color-gray-200)] last:border-r sm:w-[176px] sm:min-w-[176px] lg:w-[188px] lg:min-w-[188px]"
-                    >
-                      @if (cell.isOk) {
-                        <span class="text-[0.75rem] font-semibold text-[var(--color-gray-700)]" role="img" aria-label="OK">
-                          &#10003;
-                        </span>
-                      } @else if (cell.text) {
-                        {{ cell.text }}
-                      } @else {
-                        <span class="text-[var(--color-gray-400)]">&ndash;</span>
-                      }
-                    </td>
+                      class="w-[170px] min-w-[170px] border-l border-[var(--color-gray-200)] pt-[1.3rem] pb-[0.6rem] last:border-r sm:w-[176px] sm:min-w-[176px] lg:w-[188px] lg:min-w-[188px]"
+                    ></td>
                   }
                 </tr>
+                @for (row of section.rows; track row.label) {
+                  <tr class="align-top">
+                    <th
+                      scope="row"
+                      class="sticky left-0 z-20 w-[180px] min-w-[180px] bg-white pr-4 text-right text-[0.66rem] font-normal leading-4 text-[var(--color-gray-600)] py-[0.45rem] sm:w-[200px] sm:min-w-[200px] lg:w-[210px] lg:min-w-[210px]"
+                    >
+                      {{ row.label }}
+                    </th>
+                    @for (cell of row.cells; track $index) {
+                      <td
+                        class="w-[170px] min-w-[170px] border-l border-[var(--color-gray-200)] px-4 py-[0.45rem] text-[0.66rem] leading-4 text-[var(--color-gray-800)] border-b border-[var(--color-gray-200)] last:border-r sm:w-[176px] sm:min-w-[176px] lg:w-[188px] lg:min-w-[188px]"
+                      >
+                        @if (cell.isOk) {
+                          <span
+                            class="text-[0.75rem] font-semibold text-[var(--color-gray-700)]"
+                            role="img"
+                            aria-label="OK"
+                          >
+                            &#10003;
+                          </span>
+                        } @else if (cell.text) {
+                          {{ cell.text }}
+                        } @else {
+                          <span class="text-[var(--color-gray-400)]">&ndash;</span>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
               }
-            }
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       }
     </div>
   </div>
