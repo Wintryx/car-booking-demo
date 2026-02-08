@@ -1,12 +1,18 @@
-<header class="site-header">
-  <div class="site-header__inner">
-    <a class="site-header__logo" routerLink="/" aria-label="Zur Startseite">
+<header class="border-b border-[var(--color-gray-200)] bg-white">
+  <div class="mx-auto flex w-full max-w-[1920px] items-start px-4 py-3 sm:px-6 lg:px-8">
+    <a class="inline-flex flex-col items-center gap-1 text-center" routerLink="/" aria-label="Zur Startseite">
       <img
         src="/uploads/Opel-Logo_2017.png"
         alt="Opel"
-        class="site-header__logo-image"
+        class="!h-[34px] !w-auto object-contain sm:!h-[36px] max-h-[75px]"
+        loading="eager"
+        decoding="async"
       />
-      <span class="site-header__logo-text">OPEL</span>
+      <span
+        class="text-[1.0rem] font-semibold uppercase tracking-[0.32rem] leading-none text-[var(--color-gray-800)] max-md:tracking-[0.24rem]"
+      >
+        OPEL
+      </span>
     </a>
   </div>
 </header>

@@ -47,6 +47,7 @@
 }
 
 body {
+  overflow-y: scroll;
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   color: var(--color-gray-800);
