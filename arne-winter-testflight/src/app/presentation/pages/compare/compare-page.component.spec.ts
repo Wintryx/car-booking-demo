@@ -91,8 +91,8 @@ describe("ComparePageComponent", (): void => {
     const fixture = TestBed.createComponent(ComparePageComponent);
     fixture.detectChanges();
 
-    const titleNodes = fixture.nativeElement.querySelectorAll("h2") as NodeListOf<HTMLElement>;
-    const titles = Array.from(titleNodes, (node) => (node.textContent ?? "").trim());
+    const titleNodes = Array.from(fixture.nativeElement.querySelectorAll("h2")) as HTMLElement[];
+    const titles = titleNodes.map((node) => (node.textContent ?? "").trim());
     expect(titles).toContain("Rocks Electric");
     expect(titles).toContain("Rocks Electric Tekno");
 
