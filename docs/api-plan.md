@@ -42,6 +42,7 @@ Optional: allow `GET /api/vehicles?id=2` as a query-based alias (not required).
 - Use TransferState to avoid a duplicate fetch on the client:
   - Server fetches `/api/vehicles`, stores data in TransferState.
   - Client checks TransferState first; if present, use it and skip HTTP.
+- Hydration is enabled on the client (with event replay).
 - Pros: fewer requests, faster hydration, professional standard.
 - Cons: slightly larger HTML payload (acceptable here).
 

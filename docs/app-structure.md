@@ -79,7 +79,7 @@ infrastructure implements repository (api/data adapter)
 ## Notes
 - Keep features isolated (home/compare/checkout).
 - Use OnPush and trackBy in presentation lists.
-- SSR: guard browser-only APIs (window/document). Hydration only if agreed.
+- SSR: guard browser-only APIs (window/document). Hydration enabled (event replay).
 - Assets live in repo root; copy into `arne-winter-testflight/public/` (chosen) instead of extending `angular.json` outside app root.
 - Asset folders are static files only; they are not part of the DDD code structure.
 - Use barrel files (`index.ts`) only at layer boundaries (presentation/shared/core); avoid empty barrels.
