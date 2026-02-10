@@ -116,3 +116,4 @@ Use Tailwind for layout and spacing; add minimal custom CSS only for exact visua
 - Avoid direct `window`/`document` usage; guard if required.
 - Use proper `alt` for images; buttons and links must be semantic.
 - Keep templates in separate HTML/CSS files (no inline templates).
+- Hydration is enabled; avoid client-only DOM mutations that cause mismatches (use `ngSkipHydration` if needed).
