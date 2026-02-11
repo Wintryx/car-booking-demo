@@ -1,10 +1,13 @@
+import {HttpErrorResponse} from "@angular/common/http";
 import {ChangeDetectionStrategy, Component, computed, inject} from "@angular/core";
-import {toSignal} from "@angular/core/rxjs-interop";
+import {toObservable, toSignal} from "@angular/core/rxjs-interop";
 import {ReactiveFormsModule} from "@angular/forms";
 import {ActivatedRoute} from "@angular/router";
-import {map} from "rxjs";
+import type {Observable} from "rxjs";
+import {catchError, combineLatest, map, of, startWith, switchMap} from "rxjs";
 
 import type {Vehicle} from "@domain";
+import {GetVehicleByIdService} from "@application/services/get-vehicle-by-id.service";
 import {VehicleListStore} from "@presentation/state";
 import {CheckoutStepsComponent} from "./components/checkout-steps/checkout-steps.component";
 import {CheckoutSummaryComponent} from "./components/checkout-summary/checkout-summary.component";
@@ -18,6 +21,70 @@ import {
   parseVehicleId,
 } from "./checkout-page.utils";
 
+/**
+ * Default error message shown when the vehicle request fails.
+ */
+const DEFAULT_ERROR_MESSAGE = "Fahrzeugdaten konnten nicht geladen werden. Bitte versuche es erneut.";
+
+/**
+ * Status values for the vehicle-by-id request.
+ */
+type VehicleByIdStatus = "idle" | "loading" | "success" | "error";
+
+/**
+ * State shape for a single vehicle lookup.
+ */
+interface VehicleByIdState {
+  /** Current request status for the vehicle lookup. */
+  status: VehicleByIdStatus;
+  /** Loaded vehicle data when the request succeeds. */
+  data: Vehicle | null;
+  /** Optional error message when the request fails. */
+  errorMessage: string | null;
+}
+
+/**
+ * Idle state before a lookup is triggered.
+ */
+const IDLE_BY_ID_STATE: VehicleByIdState = {
+  status: "idle",
+  data: null,
+  errorMessage: null,
+};
+
+/**
+ * Loading state for a vehicle-by-id request.
+ */
+const LOADING_BY_ID_STATE: VehicleByIdState = {
+  status: "loading",
+  data: null,
+  errorMessage: null,
+};
+
+/**
+ * Resolve a user-facing error message from a vehicle lookup failure.
+ *
+ * @param error Unknown error value from the request stream.
+ * @returns Vehicle lookup state with a resolved message.
+ */
+const resolveByIdError = (error: unknown): VehicleByIdState => {
+  if (error instanceof HttpErrorResponse) {
+    if (error.status === 404) {
+      return {status: "success", data: null, errorMessage: null};
+    }
+
+    const payload = error.error;
+    if (payload && typeof payload === "object" && "message" in payload) {
+      const message = String((payload as {message?: unknown}).message ?? "").trim();
+      if (message.length > 0) {
+        return {status: "error", data: null, errorMessage: message};
+      }
+    }
+  }
+
+  return {status: "error", data: null, errorMessage: DEFAULT_ERROR_MESSAGE};
+};
+
 @Component({
   selector: "app-checkout-page",
   standalone: true,
@@ -29,6 +96,7 @@ import {
 export class CheckoutPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly vehicleListStore = inject(VehicleListStore);
+  private readonly getVehicleByIdService = inject(GetVehicleByIdService);
 
   /**
    * Reactive checkout form with validation rules.
@@ -44,24 +112,72 @@ export class CheckoutPageComponent {
   );
 
   /**
-   * True while the vehicle list is loading.
+   * Vehicle found in the shared list, if available.
    */
-  readonly isLoading = this.vehicleListStore.isLoading;
-
-  /**
-   * Latest error message from the vehicle list request.
-   */
-  readonly errorMessage = this.vehicleListStore.errorMessage;
-
-  /**
-   * Selected vehicle based on the route parameter.
-   */
-  readonly vehicle = computed((): Vehicle | null => {
+  readonly listVehicle = computed((): Vehicle | null => {
     const id = this.vehicleId();
     if (!id) {
       return null;
     }
     return this.vehicleListStore.vehicles().find((vehicle) => vehicle.id === id) ?? null;
+  });
+
+  /**
+   * State for the vehicle-by-id lookup when the list is missing the vehicle.
+   */
+  readonly vehicleByIdState = toSignal(
+    combineLatest([
+      toObservable(this.vehicleId),
+      toObservable(this.listVehicle),
+      toObservable(this.vehicleListStore.isLoading),
+    ]).pipe(
+      switchMap(([id, listVehicle, listLoading]): Observable<VehicleByIdState> => {
+        if (!id || listVehicle || listLoading) {
+          return of(IDLE_BY_ID_STATE);
+        }
+
+        return this.getVehicleByIdService.execute(id).pipe(
+          map((vehicle): VehicleByIdState => ({
+            status: "success",
+            data: vehicle,
+            errorMessage: null,
+          })),
+          startWith(LOADING_BY_ID_STATE),
+          catchError((error: unknown) => of(resolveByIdError(error))),
+        );
+      }),
+    ),
+    {initialValue: IDLE_BY_ID_STATE},
+  );
+
+  /**
+   * True while the vehicle list or the fallback lookup is loading.
+   */
+  readonly isLoading = computed((): boolean => {
+    const byIdState = this.vehicleByIdState() ?? IDLE_BY_ID_STATE;
+    return this.vehicleListStore.isLoading() || byIdState.status === "loading";
+  });
+
+  /**
+   * Latest error message from the vehicle request flow.
+   */
+  readonly errorMessage = computed((): string | null => {
+    const byIdState = this.vehicleByIdState() ?? IDLE_BY_ID_STATE;
+    if (byIdState.status === "error") {
+      return byIdState.errorMessage;
+    }
+    if (byIdState.status === "success") {
+      return null;
+    }
+    return this.vehicleListStore.errorMessage();
+  });
+
+  /**
+   * Selected vehicle based on the route parameter.
+   */
+  readonly vehicle = computed((): Vehicle | null => {
+    const byIdState = this.vehicleByIdState() ?? IDLE_BY_ID_STATE;
+    return this.listVehicle() ?? byIdState.data;
   });
 
   /**
