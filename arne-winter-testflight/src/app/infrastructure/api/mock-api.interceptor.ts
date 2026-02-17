@@ -1,14 +1,14 @@
-import type { HttpInterceptorFn } from '@angular/common/http';
-import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
-import { inject } from '@angular/core';
-import type { MonoTypeOperatorFunction, Observable } from 'rxjs';
-import { delay, dematerialize, materialize, of, switchMap, throwError } from 'rxjs';
+import type {HttpInterceptorFn} from "@angular/common/http";
+import {HttpErrorResponse, HttpResponse} from "@angular/common/http";
+import {inject} from "@angular/core";
+import type {MonoTypeOperatorFunction, Observable} from "rxjs";
+import {delay, dematerialize, materialize, of, switchMap, throwError} from "rxjs";
 
-import { MockApiDataSource } from './mock-api.data-source';
-import type { ApiResponse, ApiVehicle } from './vehicle-api.models';
+import {MockApiDataSource} from "./mock-api.data-source";
+import type {ApiResponse, ApiVehicle} from "./vehicle-api.models";
 
 const MOCK_API_DELAY_MS = 300;
-const FORCE_ERROR_PARAM = 'forceError';
+const FORCE_ERROR_PARAM = "forceError";
 
 /**
  * Apply a fixed delay while preserving error handling.
@@ -32,7 +32,7 @@ const buildError = (status: number, message: string): HttpErrorResponse => {
   return new HttpErrorResponse({
     status,
     statusText: message,
-    error: { message },
+    error: {message},
   });
 };
 
@@ -46,22 +46,22 @@ const buildError = (status: number, message: string): HttpErrorResponse => {
  * Supports forced error testing via `?forceError=1`.
  */
 export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
-  const url = new URL(req.urlWithParams, 'http://localhost');
-  if (!url.pathname.startsWith('/api/')) {
+  const url = new URL(req.urlWithParams, "http://localhost");
+  if (!url.pathname.startsWith("/api/")) {
     return next(req);
   }
 
-  if (req.method !== 'GET') {
-    return throwError((): HttpErrorResponse => buildError(405, 'Method Not Allowed')).pipe(delayAll());
+  if (req.method !== "GET") {
+    return throwError((): HttpErrorResponse => buildError(405, "Method Not Allowed")).pipe(delayAll());
   }
 
-  if (url.searchParams.get(FORCE_ERROR_PARAM) === '1') {
-    return throwError((): HttpErrorResponse => buildError(500, 'Forced mock error')).pipe(delayAll());
+  if (url.searchParams.get(FORCE_ERROR_PARAM) === "1") {
+    return throwError((): HttpErrorResponse => buildError(500, "Forced mock error")).pipe(delayAll());
   }
 
   const dataSource = inject(MockApiDataSource);
 
-  if (url.pathname === '/api/vehicles') {
+  if (url.pathname === "/api/vehicles") {
     return dataSource.getResponse().pipe(
       switchMap((response: ApiResponse<ApiVehicle[]>): Observable<HttpResponse<ApiResponse<ApiVehicle[]>>> => {
         return of(
@@ -75,24 +75,24 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
     );
   }
 
-  if (url.pathname.startsWith('/api/vehicles/')) {
-    const idSegment = url.pathname.split('/')[3] ?? '';
+  if (url.pathname.startsWith("/api/vehicles/")) {
+    const idSegment = url.pathname.split("/")[3] ?? "";
     const id = Number.parseInt(idSegment, 10);
     if (Number.isNaN(id)) {
-      return throwError((): HttpErrorResponse => buildError(400, 'Invalid vehicle id')).pipe(delayAll());
+      return throwError((): HttpErrorResponse => buildError(400, "Invalid vehicle id")).pipe(delayAll());
     }
 
     return dataSource.getResponse().pipe(
       switchMap((response: ApiResponse<ApiVehicle[]>): Observable<HttpResponse<ApiResponse<ApiVehicle>>> => {
         const match = response.data.find((vehicle): boolean => vehicle.id === id);
         if (!match) {
-          return throwError((): HttpErrorResponse => buildError(404, 'Vehicle not found'));
+          return throwError((): HttpErrorResponse => buildError(404, "Vehicle not found"));
         }
 
         return of(
           new HttpResponse<ApiResponse<ApiVehicle>>({
             status: 200,
-            body: { success: true, data: match },
+            body: {success: true, data: match},
           }),
         );
       }),
@@ -100,5 +100,5 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
     );
   }
 
-  return throwError((): HttpErrorResponse => buildError(404, 'Endpoint not mocked')).pipe(delayAll());
+  return throwError((): HttpErrorResponse => buildError(404, "Endpoint not mocked")).pipe(delayAll());
 };

@@ -1,17 +1,17 @@
-﻿import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
+﻿import {ChangeDetectionStrategy, Component, computed, inject} from "@angular/core";
+import {Router, RouterLink} from "@angular/router";
 
-import {VehicleSliderComponent} from '@presentation/components';
-import type {VehicleCard} from '@presentation/models';
-import {VehicleListStore} from '@presentation/state';
-import {mapVehicleToCard} from './home-page.utils';
+import {VehicleSliderComponent} from "@presentation/components";
+import type {VehicleCard} from "@presentation/models";
+import {VehicleListStore} from "@presentation/state";
+import {mapVehicleToCard} from "./home-page.utils";
 
 @Component({
-  selector: 'app-home-page',
+  selector: "app-home-page",
   standalone: true,
   imports: [RouterLink, VehicleSliderComponent],
-  templateUrl: './home-page.component.html',
-  styleUrl: './home-page.component.css',
+  templateUrl: "./home-page.component.html",
+  styleUrl: "./home-page.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePageComponent {
@@ -39,6 +39,6 @@ export class HomePageComponent {
    * @param vehicleId Selected vehicle id.
    */
   onSelectVehicle(vehicleId: number): void {
-    void this.router.navigate(['/checkout', vehicleId]);
+    void this.router.navigate(["/checkout", vehicleId]);
   }
 }

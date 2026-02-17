@@ -4,7 +4,7 @@ import {ActivatedRoute, convertToParamMap} from "@angular/router";
 import type {Observable} from "rxjs";
 import {of} from "rxjs";
 
-import {GetVehicleByIdService} from "@application/services/get-vehicle-by-id.service";
+import {GetVehicleByIdService} from "@application/services";
 import type {Vehicle} from "@domain";
 import {VehicleListStore} from "@presentation/state";
 import {CheckoutPageComponent} from "@presentation/pages";

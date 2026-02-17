@@ -7,7 +7,7 @@ import type {Observable} from "rxjs";
 import {catchError, combineLatest, map, of, startWith, switchMap} from "rxjs";
 
 import type {Vehicle} from "@domain";
-import {GetVehicleByIdService} from "@application/services/get-vehicle-by-id.service";
+import {GetVehicleByIdService} from "@application/services";
 import {VehicleListStore} from "@presentation/state";
 import {CheckoutStepsComponent} from "./components/checkout-steps/checkout-steps.component";
 import {CheckoutSummaryComponent} from "./components/checkout-summary/checkout-summary.component";

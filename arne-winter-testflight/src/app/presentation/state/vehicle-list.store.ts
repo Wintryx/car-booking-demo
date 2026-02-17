@@ -3,7 +3,7 @@ import {computed, inject, Injectable} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {catchError, map, of, startWith} from 'rxjs';
 
-import {GetVehiclesService} from '@application/services/get-vehicles.service';
+import {GetVehiclesService} from '@application/services';
 import type {Vehicle} from '@domain';
 import {sortVehiclesBySorting} from '@shared';
 
