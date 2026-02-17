@@ -1,8 +1,10 @@
 import {signal} from "@angular/core";
 import {TestBed} from "@angular/core/testing";
 import {ActivatedRoute, convertToParamMap} from "@angular/router";
+import type {Observable} from "rxjs";
 import {of} from "rxjs";
 
+import {GetVehicleByIdService} from "@application/services";
 import type {Vehicle} from "@domain";
 import {VehicleListStore} from "@presentation/state";
 import {CheckoutPageComponent} from "@presentation/pages";
@@ -16,6 +18,11 @@ describe("CheckoutPageComponent", (): void => {
       errorMessage: signal<string | null>(null),
       vehicles: signal<Vehicle[]>([]),
     };
+
+    const vehicleByIdStub = {
+      execute: (): Observable<Vehicle | null> => of<Vehicle | null>(null),
+    } satisfies Pick<GetVehicleByIdService, "execute">;
+
     const routeStub = {
       paramMap: of(convertToParamMap({id: "999"})),
     };
@@ -24,6 +31,7 @@ describe("CheckoutPageComponent", (): void => {
       imports: [CheckoutPageComponent],
       providers: [
         {provide: VehicleListStore, useValue: vehicleListStoreStub},
+        {provide: GetVehicleByIdService, useValue: vehicleByIdStub},
         {provide: ActivatedRoute, useValue: routeStub},
       ],
     }).compileComponents();

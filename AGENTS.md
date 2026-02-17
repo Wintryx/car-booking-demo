@@ -73,7 +73,7 @@ Wichtige Felder pro Fahrzeug (Auszug):
 ## Technische Leitlinien (Senior-Niveau)
 - Struktur: klare Feature-Module oder Standalone Components; Routing sauber trennen.
 - Performance: `trackBy` bei Listen, OnPush wo sinnvoll, Lazy Loading fuer Seiten.
-- SSR: keine browser-only APIs ohne Guards; Hydration nur nach Absprache.
+- SSR: keine browser-only APIs ohne Guards; Hydration aktiv (mit Event Replay).
 - Datenzugriff: JSON lokal als Mock-API einlesen (HttpClient + `assets/` oder direkt import), konsistent im Service.
 - Styling: Tailwind nutzen; CSS nur fuer globale/komplexe Styles.
 - CSS: wiederkehrende Werte (Farben/Spacing) via CSS-Variablen; Layouts responsiv anlegen.

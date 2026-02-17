@@ -5,16 +5,17 @@ import type { Observable } from 'rxjs';
 import type { ApiResponse, ApiVehicle } from './vehicle-api.models';
 
 /**
- * Loads the mock API JSON via HttpClient and caches the response.
+ * Loads the mock API JSON via HttpClient.
  *
  * Uses HttpBackend to bypass interceptors and avoid recursion.
+ * This data source does not cache the response.
  */
 @Injectable({ providedIn: 'root' })
 export class MockApiDataSource {
   private readonly http = new HttpClient(inject(HttpBackend));
 
   /**
-   * Fetch and cache the mock response payload.
+   * Fetch the mock response payload.
    *
    * @returns Observable stream of the raw API response.
    */

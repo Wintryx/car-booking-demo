@@ -18,13 +18,12 @@
     >
       @for (card of cards(); track card.id; let i = $index) {
         <article
-          class="vehicle-card group relative snap-center snap-always flex-none w-[230px] md:w-[270px] border border-[var(--color-gray-200)] bg-white flex flex-col cursor-pointer transition-shadow hover:shadow-lg"
+          class="vehicle-card group relative snap-center snap-always flex-none w-[230px] md:w-[380px] md:h-[360px] border border-[var(--color-gray-200)] bg-white flex flex-col cursor-pointer transition-shadow hover:shadow-lg"
           (click)="onSelect(card.id)"
           tabindex="0"
-          role="button"
           [attr.aria-label]="'Fahrzeug auswählen: ' + card.title"
         >
-          <div class="relative flex h-[180px] items-center justify-center bg-[var(--color-surface-card)] p-2">
+          <div class="relative flex h-[210px] items-center justify-center bg-[var(--color-surface-card)] p-2">
             @if (card.imageUrl) {
               <img
                 class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
