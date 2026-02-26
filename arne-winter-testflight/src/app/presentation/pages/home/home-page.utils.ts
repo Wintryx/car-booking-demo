@@ -1,5 +1,5 @@
 ﻿import type {Vehicle} from '@domain';
-import {formatChfPrice, getFirstLine} from '@shared';
+import {formatPrice, getFirstLine} from '@shared';
 import type {VehicleCard} from '@presentation/models';
 
 /**
@@ -17,15 +17,15 @@ const getVehicleDescription = (vehicle: Vehicle): string => {
  * Build the CTA label for the vehicle card based on pricing.
  *
  * @param vehicle Domain vehicle data.
- * @returns CTA label with formatted CHF price.
+ * @returns CTA label with formatted EUR price.
  */
 const getVehiclePriceLabel = (vehicle: Vehicle): string => {
   const price = vehicle.priceBuy ?? vehicle.priceLease;
   if (price === null || price === undefined) {
     return 'Jetzt vorbestellen';
   }
-  const formattedPrice = formatChfPrice(price);
-  return `Jetzt vorbestellen für CHF ${formattedPrice}.-`;
+  const formattedPrice = formatPrice(price);
+  return `Jetzt vorbestellen für EUR ${formattedPrice}.-`;
 };
 
 /**

@@ -110,7 +110,7 @@ describe("ComparePageComponent", (): void => {
 
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain("Online Kaufen");
-    expect(text).toContain("ab CHF");
+    expect(text).toContain("ab EUR");
   });
 
   it("renders interior category labels with fallback mapping", (): void => {
