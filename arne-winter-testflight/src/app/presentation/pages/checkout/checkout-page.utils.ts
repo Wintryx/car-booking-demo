@@ -1,7 +1,7 @@
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 
 import type {Vehicle} from '@domain';
-import {formatChfPrice} from '@shared';
+import {formatPrice} from '@shared';
 import {PATTERN_ERROR_MESSAGES} from './checkout-page.models';
 import type {
   CheckoutFormControls,
@@ -146,17 +146,17 @@ export const buildCheckoutSummary = (vehicle: Vehicle | null): CheckoutSummary =
     };
   }
 
-  const formattedPrice = formatChfPrice(price);
-  const formattedDownPayment = formatChfPrice(DOWN_PAYMENT_AMOUNT);
-  const formattedRemaining = formatChfPrice(price - DOWN_PAYMENT_AMOUNT);
+  const formattedPrice = formatPrice(price);
+  const formattedDownPayment = formatPrice(DOWN_PAYMENT_AMOUNT);
+  const formattedRemaining = formatPrice(price - DOWN_PAYMENT_AMOUNT);
 
   return {
     title,
     imageUrl,
     imageAlt: title,
-    priceLabel: `CHF ${formattedPrice}.-`,
-    downPaymentLabel: `- CHF ${formattedDownPayment}.-`,
-    remainingLabel: `CHF ${formattedRemaining}.-`,
+    priceLabel: `EUR ${formattedPrice}.-`,
+    downPaymentLabel: `- EUR ${formattedDownPayment}.-`,
+    remainingLabel: `EUR ${formattedRemaining}.-`,
   };
 };
 

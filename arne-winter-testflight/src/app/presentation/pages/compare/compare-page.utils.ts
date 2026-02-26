@@ -1,5 +1,5 @@
 import type {CompareEquipment, Vehicle} from '@domain';
-import {formatChfPrice, getFirstLine} from '@shared';
+import {formatPrice, getFirstLine} from '@shared';
 import {COMPARE_KEY_LABEL_FALLBACK} from './compare-labels';
 
 const SORT_FALLBACK = Number.MAX_SAFE_INTEGER;
@@ -151,7 +151,7 @@ const formatVehiclePrice = (vehicle: Vehicle): string | null => {
     return '-';
   }
 
-  return `ab CHF ${formatChfPrice(price)}.-`;
+  return `ab EUR ${formatPrice(price)}.-`;
 };
 
 /**

@@ -21,9 +21,9 @@ describe('CheckoutSummaryComponent', (): void => {
       title: 'Rocks Electric',
       imageUrl: '/uploads/img_01.avif',
       imageAlt: 'Rocks Electric',
-      priceLabel: 'CHF 8990.-',
-      downPaymentLabel: '- CHF 500.-',
-      remainingLabel: 'CHF 8490.-',
+      priceLabel: 'EUR 8990.-',
+      downPaymentLabel: '- EUR 500.-',
+      remainingLabel: 'EUR 8490.-',
     };
 
     fixture.componentRef.setInput('summary', summary);

@@ -1,14 +1,14 @@
 /**
- * Shared formatter for CHF price labels.
+ * Shared formatter for price labels.
  */
-const PRICE_FORMATTER = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 0 });
+const PRICE_FORMATTER = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 0});
 
 /**
- * Format a CHF price using Swiss locale rules.
+ * Format a price using German locale rules.
  *
- * @param value Price value in CHF.
- * @returns Formatted CHF number string.
+ * @param value Price value.
+ * @returns Formatted price number string.
  */
-export const formatChfPrice = (value: number): string => {
+export const formatPrice = (value: number): string => {
   return PRICE_FORMATTER.format(value);
 };
